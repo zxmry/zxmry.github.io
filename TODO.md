@@ -3,8 +3,8 @@
 Everything here shows on the site as a grey `[ placeholder ]` tag until it's done.
 
 ## Your details (`src/data/profile.json`)
-- [ ] `email`
-- [ ] `linkedin`: full LinkedIn URL
+- [x] `email`
+- [x] `linkedin`
 - [x] `leetcode`: zxmry
 - [ ] `city`: shown in "Built by me in …, Malaysia"
 - [ ] `formspreeId`: optional. Empty means the contact form opens your email app
