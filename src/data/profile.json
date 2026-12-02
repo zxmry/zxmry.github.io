@@ -8,9 +8,9 @@
   "city": "[ your city ]",
   "formspreeId": "",
   "projects": {
-    "bi":        { "repo": "[ GitHub URL ]", "demo": "" },
-    "churn":     { "repo": "https://github.com/zxmry/Churn-MlOps-project", "demo": "" },
-    "greenpath": { "repo": "[ GitHub URL ]", "demo": "" }
+    "bi":        { "repo": "https://github.com/zxmry/business-ai-zam", "demo": "" },
+    "churn":     { "repo": "https://github.com/zxmry/Churn-MlOps-Project", "demo": "https://churn-mlops-pbf8.onrender.com" },
+    "greenpath": { "repo": "https://github.com/zxmry/GreenPathFYP", "demo": "" }
   },
   "photoCredits": {
     "castle-golden-hour": "[ credit ]",
