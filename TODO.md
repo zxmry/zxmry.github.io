@@ -45,4 +45,4 @@ Drafted from your code, READMEs and FYP report. Every number came from those fil
 - [x] `public/resume.pdf`
 
 ## Still to do
-- [ ] Favicon: a blackletter "Z" (needs the UnifrakturMaguntia font file)
+- [x] Favicon: blackletter "Z" in gold on navy (`public/favicon.svg`)
