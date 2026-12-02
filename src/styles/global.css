@@ -1,0 +1,74 @@
+/* Design tokens: every colour and font on the site comes from here. */
+:root {
+  --bg: #EFE6D6;          /* pale sandstone */
+  --text: #2A2622;        /* soot stone */
+  --muted: #45433F;
+  --muted-2: #5C5A55;
+  --muted-3: #5F5A52;
+  --accent: #2B3A55;      /* slate navy */
+  --moss: #4F6B3A;
+  --heather: #6E4A6E;
+  --gold: #E0B566;        /* only on navy backgrounds */
+  --gold-soft: #E2C27A;
+  --border: #D6C9B2;
+  --card: #FFFFFF;
+  --photo-bg: #DCCDB3;
+  --footer: #1E2A3A;
+
+  --font-logo: 'UnifrakturMaguntia', 'Cormorant Garamond', serif;
+  --font-head: 'Cormorant Garamond', Georgia, serif;
+  --font-label: 'Cinzel', 'Cormorant Garamond', serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-hand: 'Caveat', cursive;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+a { color: var(--text); }
+a:hover { color: var(--accent); }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+img { max-width: 100%; }
+
+/* Shared text styles */
+.container { max-width: 1040px; margin: 0 auto; padding: 0 32px; }
+@media (max-width: 600px) { .container { padding: 0 20px; } }
+
+.heading { font-family: var(--font-head); font-weight: 600; margin: 0; }
+.label {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  color: var(--moss);
+  margin: 0;
+}
+.hand { font-family: var(--font-hand); font-weight: 500; }
+.muted { color: var(--muted); }
+
+/* Anything still written as [ placeholder ] shows up as a grey tag. */
+.placeholder {
+  background: #E4D9C5;
+  color: var(--muted-3);
+  border: 1px dashed #B9AB92;
+  border-radius: 4px;
+  padding: 0 6px;
+  font-style: normal;
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}

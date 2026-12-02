@@ -1,0 +1,14 @@
+---
+// A link to another website. If the URL is still a [ placeholder ],
+// show a grey tag instead of a dead link.
+import { isPlaceholder } from '../lib/site';
+
+interface Props { href: string; class?: string; style?: string }
+const { href, ...rest } = Astro.props;
+const external = /^https?:\/\//.test(href);
+---
+{isPlaceholder(href)
+  ? <span class="placeholder" title={`Missing: ${href}`}><slot /></span>
+  : external
+    ? <a href={href} target="_blank" rel="noopener noreferrer" {...rest}><slot /></a>
+    : <a href={href} {...rest}><slot /></a>}

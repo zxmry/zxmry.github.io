@@ -1,0 +1,22 @@
+---
+import { profile } from '../lib/site';
+---
+<footer>
+  <div class="container">
+    <p class="hand tagline">made in Malaysia, dreaming of Edinburgh</p>
+    <p class="sub">{profile.name} · AI Engineering portfolio</p>
+  </div>
+  <img
+    class="skyline"
+    src="/svg/footer-night-skyline.svg"
+    alt="Illustration of the Edinburgh skyline: the castle on its rock, Old Town spires, Calton Hill and Arthur's Seat"
+  />
+</footer>
+
+<style>
+  footer { background: var(--footer); margin-top: 24px; }
+  .container { padding-top: 40px; }
+  .tagline { margin: 0 0 4px; font-size: 26px; color: var(--gold-soft); }
+  .sub { margin: 0 0 18px; font-size: 14px; color: #B8C0CC; }
+  .skyline { display: block; width: 100%; height: auto; max-height: 180px; object-fit: contain; object-position: bottom; }
+</style>

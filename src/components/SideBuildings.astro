@@ -1,0 +1,21 @@
+---
+// The Edinburgh buildings in the left/right margins. Pure decoration:
+// hidden from screen readers, not clickable, and gone below 1400px.
+interface Props { lower?: boolean }
+const { lower = true } = Astro.props;
+---
+<div aria-hidden="true">
+  <img class="side" src="/svg/side-tenement.svg" alt="" style="left: calc(50% - 700px); top: 150px; width: 150px" />
+  <img class="side" src="/svg/side-gothic-spire.svg" alt="" style="right: calc(50% - 700px); top: 110px; width: 150px" />
+  {lower && (
+    <>
+      <img class="side" src="/svg/side-castle-turret.svg" alt="" style="left: calc(50% - 700px); bottom: 400px; width: 150px" />
+      <img class="side" src="/svg/side-tenement.svg" alt="" style="right: calc(50% - 700px); bottom: 400px; width: 120px; transform: scaleX(-1)" />
+    </>
+  )}
+</div>
+
+<style>
+  .side { position: absolute; height: auto; pointer-events: none; user-select: none; }
+  @media (max-width: 1399px) { .side { display: none; } }
+</style>

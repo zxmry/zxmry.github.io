@@ -1,0 +1,22 @@
+{
+  "name": "Ziyor",
+  "email": "[ your email ]",
+  "linkedin": "[ LinkedIn URL ]",
+  "github": "https://github.com/zxmry",
+  "leetcode": "[ LeetCode username ]",
+  "resume": "/resume.pdf",
+  "city": "[ your city ]",
+  "formspreeId": "",
+  "projects": {
+    "bi":        { "repo": "[ GitHub URL ]", "demo": "" },
+    "churn":     { "repo": "https://github.com/zxmry/Churn-MlOps-project", "demo": "" },
+    "greenpath": { "repo": "[ GitHub URL ]", "demo": "" }
+  },
+  "photoCredits": {
+    "castle-golden-hour": "[ credit ]",
+    "arthurs-seat-view": "[ credit ]",
+    "castle-aerial": "[ credit ]",
+    "scott-monument": "[ credit ]",
+    "calton-hill": "[ credit ]"
+  }
+}

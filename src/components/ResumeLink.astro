@@ -1,0 +1,9 @@
+---
+// Resume link: only a real link once public/resume.pdf has been added.
+import { profile, hasResume } from '../lib/site';
+
+interface Props { class?: string; style?: string }
+---
+{hasResume
+  ? <a href={profile.resume} target="_blank" rel="noopener noreferrer" {...Astro.props}><slot /></a>
+  : <span class="placeholder" title="Add public/resume.pdf"><slot /></span>}
