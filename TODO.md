@@ -37,7 +37,8 @@ Drafted from your code, READMEs and FYP report. Every number came from those fil
 - [ ] About: your story, a caption for your photo, skills ("add yours"), the year you started at IIUM, internship company once confirmed, a hobby or two
 
 ## Learning log
-- [ ] Create the `STATS_TOKEN` secret on GitHub (steps in the Stage 4 summary / README)
+- [ ] Create the `STATS_TOKEN` secret on GitHub, then run Actions → Update stats (see README)
+- [ ] Renew `STATS_TOKEN` before it expires
 - [ ] `learning-log.md`: the first entry is the LoRA example from the kit instructions. Keep it only if it's true for you.
 - [ ] GitHub numbers show `[ soon ]` until the first daily run
 

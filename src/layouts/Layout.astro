@@ -26,7 +26,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content="website" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <meta property="og:image" content={new URL('/og.jpg', Astro.site)} />
+    <meta property="og:image:alt" content="Edinburgh Castle above Princes Street at golden hour" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#EFE6D6" />    <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
@@ -34,12 +37,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     />
   </head>
   <body>
+    <a class="skip" href="#main">Skip to content</a>
     <div class="page">
       <SideBuildings lower={lowerBuildings} />
       <div class="tartan" aria-hidden="true"></div>
       <div class="container">
         <Nav />
-        <main>
+        <main id="main" tabindex="-1">
           <slot />
         </main>
       </div>
@@ -50,6 +54,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 
 <style>
   .page { position: relative; overflow: hidden; }
+  main:focus { outline: none; }
+  /* Hidden until a keyboard user presses Tab on a new page. */
+  .skip {
+    position: absolute; left: 16px; top: -60px; z-index: 10;
+    padding: 10px 16px; background: var(--text); color: var(--bg); border-radius: 6px;
+  }
+  .skip:focus { top: 16px; color: var(--bg); }
   .tartan {
     height: 10px;
     background-color: #2B3A55;
