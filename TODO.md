@@ -5,7 +5,7 @@ Everything here shows on the site as a grey `[ placeholder ]` tag until it's don
 ## Your details (`src/data/profile.json`)
 - [ ] `email`
 - [ ] `linkedin`: full LinkedIn URL
-- [ ] `leetcode`: your LeetCode username
+- [x] `leetcode`: zxmry
 - [ ] `city`: shown in "Built by me in …, Malaysia"
 - [ ] `formspreeId`: optional. Empty means the contact form opens your email app
 - [ ] `photoCredits`: one credit for each Edinburgh photo
@@ -27,14 +27,19 @@ Drafted from your code, READMEs and FYP report. Every number came from those fil
   (idea: `~/ML_Ops/reports/drift.png` could also go on the page)
 
 **GreenPath (`greenpath.md`)**
-- [ ] `role` and `card.result`: it was a team of two (your supervisor form says Nabil & Zamri). What did you build, and what did your teammate build?
-- [ ] The case study says "I" all the way through. Change it to "we" for any parts your teammate did.
+- [x] `role` and `card.result`: frontend, Flask backend, GA and RL research
+- [ ] Vehicle parameters, live fuel prices and time windows are described without "I". If you built any of them, you can claim them.
 - [ ] `problem`: add one sentence on how couriers plan routes today, from your FYP research
 - [ ] Demo GIF and a screenshot of the main screen
 
 ## Home and About text (`src/pages/index.astro`, `src/pages/about.astro`)
 - [ ] Home "A bit about me": how you got into AI, in 2 sentences
 - [ ] About: your story, a caption for your photo, skills ("add yours"), the year you started at IIUM, internship company once confirmed, a hobby or two
+
+## Learning log
+- [ ] Create the `STATS_TOKEN` secret on GitHub (steps in the Stage 4 summary / README)
+- [ ] `learning-log.md`: the first entry is the LoRA example from the kit instructions. Keep it only if it's true for you.
+- [ ] GitHub numbers show `[ soon ]` until the first daily run
 
 ## Files
 - [x] `public/resume.pdf`

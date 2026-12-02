@@ -1,0 +1,195 @@
+---
+// Learning log: every number here comes from src/data/*.json (refreshed daily
+// by GitHub Actions) or from learning-log.md. Nothing is typed in by hand.
+import fs from 'node:fs';
+import Layout from '../layouts/Layout.astro';
+import Heatmap from '../components/Heatmap.astro';
+import ExtLink from '../components/ExtLink.astro';
+import { profile } from '../lib/site';
+import { parseLog, TAGS } from '../lib/learning-log.mjs';
+import github from '../data/github.json';
+import leetcode from '../data/leetcode.json';
+
+const entries = parseLog(fs.readFileSync('learning-log.md', 'utf8'));
+const daysLogged = new Set(entries.map((e) => e.date)).size;
+
+const lc = leetcode.solved;
+const stats = [
+  { value: leetcode.sample ? null : lc.total, label: 'LeetCode problems solved' },
+  { value: leetcode.sample ? null : `${leetcode.streak} ${leetcode.streak === 1 ? 'day' : 'days'}`, label: 'Current LeetCode streak' },
+  { value: github.sample ? null : github.total, label: 'GitHub contributions in the last year' },
+  { value: daysLogged, label: 'Days logged below' },
+];
+
+const bars = [
+  { name: 'Easy', count: lc.easy, color: '#9C86A8' },
+  { name: 'Medium', count: lc.medium, color: '#C98A3D' },
+  { name: 'Hard', count: lc.hard, color: '#6E4A6E' },
+];
+const diffColor: Record<string, string> = { Easy: '#2B3A55', Medium: '#8A5A1E', Hard: '#6E4A6E' };
+const tagColor: Record<string, string> = { AI: '#2B3A55', LeetCode: '#8A5A1E', Project: '#4F6B3A' };
+
+const prettyDate = (iso: string) =>
+  new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const fetched = (iso: string | null) => (iso ? `Updated ${prettyDate(iso.slice(0, 10))}.` : 'Waiting for the first daily fetch.');
+const leetcodeUrl = `https://leetcode.com/u/${profile.leetcode}/`;
+---
+<Layout title="Learning log · Ziyor" description="What Ziyor learns each day: LeetCode, GitHub activity and short daily notes, updated automatically.">
+  <header>
+    <h1 class="heading">Learning log</h1>
+    <p class="muted">I try to learn one small thing every day, whether it's a LeetCode problem, a concept or a bug I fixed. This page is where I keep track, mostly to stay honest with myself.</p>
+  </header>
+
+  <div class="stats">
+    {stats.map((s) => (
+      <div class="card stat">
+        <p class="value">{s.value ?? <span class="placeholder">[ soon ]</span>}</p>
+        <p class="what">{s.label}</p>
+      </div>
+    ))}
+  </div>
+
+  <section>
+    <div class="section-head">
+      <h2 class="heading">GitHub activity</h2>
+      <ExtLink href={profile.github}>github.com/{github.login} →</ExtLink>
+    </div>
+    <div class="card box">
+      <Heatmap days={github.days} />
+      <p class="small">{fetched(github.fetchedAt)}</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2 class="heading">LeetCode</h2>
+      <ExtLink href={leetcodeUrl}>leetcode.com/u/{profile.leetcode} →</ExtLink>
+    </div>
+    <div class="lc">
+      <div class="card box bars">
+        <p class="box-title">Solved by difficulty</p>
+        {bars.map((b) => (
+          <div>
+            <div class="bar-label"><span>{b.name}</span><span class="count">{b.count ?? '–'}</span></div>
+            <div class="track">
+              <div class="fill" style={`width:${lc.total ? (100 * (b.count ?? 0)) / lc.total : 0}%;background:${b.color}`}></div>
+            </div>
+          </div>
+        ))}
+        <p class="small">Bar length is each level's share of everything I've solved. {fetched(leetcode.fetchedAt)}</p>
+      </div>
+      <div class="card box">
+        <p class="box-title">Recently solved</p>
+        {leetcode.recent.length === 0
+          ? <p class="small">Waiting for the first daily fetch.</p>
+          : <ul class="recent">
+              {leetcode.recent.map((r) => (
+                <li>
+                  <ExtLink href={`https://leetcode.com/problems/${r.slug}/`}>{r.title}</ExtLink>
+                  <span style={`color:${diffColor[r.difficulty] ?? 'inherit'}`}>{r.difficulty}</span>
+                </li>
+              ))}
+            </ul>}
+        <p class="hand note">one a day, even the bad days</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="heading tight">Daily notes</h2>
+    <p class="sub">Short, honest, written the same day. Not polished on purpose.</p>
+    <div class="filters" role="group" aria-label="Filter notes by topic">
+      {['All', ...TAGS].map((t, i) => (
+        <button type="button" data-filter={t} aria-pressed={i === 0 ? 'true' : 'false'}>{t}</button>
+      ))}
+    </div>
+    <div class="entries">
+      {entries.map((e) => (
+        <article data-tag={e.tag}>
+          <div class="when">
+            <p class="date"><time datetime={e.date}>{prettyDate(e.date)}</time></p>
+            <p class="tag" style={`color:${tagColor[e.tag]}`}>{e.tag}</p>
+          </div>
+          <div class="body">
+            <p class="title">{e.title}</p>
+            <p class="muted">{e.note}</p>
+          </div>
+        </article>
+      ))}
+      {entries.length === 0 && <p class="small">No notes yet. Add one to learning-log.md.</p>}
+    </div>
+  </section>
+
+  <div class="pager">
+    <a href="/">← Back home</a>
+    <a href="/contact/">Get in touch →</a>
+  </div>
+</Layout>
+
+<script>
+  // Filter buttons: show only the notes with the chosen tag.
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const notes = document.querySelectorAll<HTMLElement>('article[data-tag]');
+  buttons.forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const tag = btn.dataset.filter;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      notes.forEach((n) => (n.hidden = tag !== 'All' && n.dataset.tag !== tag));
+    }),
+  );
+</script>
+
+<style>
+  header { padding: 64px 0 40px; max-width: 720px; }
+  h1 { margin-bottom: 16px; font-size: clamp(38px, 6vw, 48px); line-height: 1.12; }
+  header .muted { margin: 0; }
+
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; }
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 56px; }
+  .stat { padding: 20px; }
+  .value { margin: 0; font-family: var(--font-head); font-size: 32px; line-height: 1.3; }
+  .what { margin: 2px 0 0; font-size: 14px; color: var(--muted-2); }
+
+  section { margin-bottom: 64px; }
+  .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 18px; font-size: 15px; font-weight: 500; }
+  h2 { font-size: 30px; }
+  h2.tight { margin-bottom: 8px; }
+  .box { border-radius: 10px; padding: 28px; }
+  .small { margin: 16px 0 0; font-size: 13px; color: var(--muted-3); }
+
+  .lc { display: flex; flex-wrap: wrap; gap: 24px; }
+  .lc > .box { flex: 1 1 340px; min-width: 0; }
+  .bars { display: flex; flex-direction: column; gap: 18px; }
+  .bars .small { margin: 0; }
+  .box-title { margin: 0 0 14px; font-weight: 600; }
+  .bars .box-title { margin: 0; }
+  .bar-label { display: flex; justify-content: space-between; font-size: 15px; }
+  .count { color: var(--muted-2); }
+  .track { height: 8px; background: #E2D8C6; border-radius: 4px; margin-top: 6px; }
+  .fill { height: 8px; border-radius: 4px; }
+  .recent { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; font-size: 15px; }
+  .recent li { display: flex; justify-content: space-between; gap: 12px; }
+  .note { margin: 18px 0 0; font-size: 22px; color: var(--heather); }
+
+  .sub { margin: 0 0 22px; color: var(--muted-2); font-size: 15px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+  .filters button { font: inherit; font-size: 14px; font-weight: 500; min-height: 44px; padding: 0 18px; border-radius: 22px; border: 1px solid var(--text); background: transparent; color: var(--text); cursor: pointer; }
+  .filters button[aria-pressed='true'] { background: var(--text); color: var(--bg); }
+  .entries { border-top: 1px solid var(--border); }
+  article { display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 22px 0; border-bottom: 1px solid var(--border); }
+  article[hidden] { display: none; }
+  .when { flex: 0 0 150px; }
+  .date { margin: 0; font-size: 15px; font-weight: 500; }
+  .tag { margin: 2px 0 0; font-size: 13px; font-weight: 600; }
+  .body { flex: 1 1 480px; min-width: 0; }
+  .title { margin: 0 0 4px; font-weight: 600; }
+  .body .muted { margin: 0; }
+
+  .pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding: 32px 0 56px; }
+  .pager a { text-decoration: none; font-weight: 500; }
+
+  @media (max-width: 760px) {
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    header { padding: 40px 0 32px; }
+  }
+</style>

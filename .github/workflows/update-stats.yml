@@ -1,0 +1,40 @@
+# Every day at 00:00 UTC (8am Malaysia): fetch GitHub + LeetCode stats and
+# commit the JSON files only if something changed.
+name: Update stats
+
+on:
+  schedule:
+    - cron: '0 0 * * *'
+  workflow_dispatch: # "Run workflow" button on the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Fetch GitHub contributions
+        run: node scripts/fetch-github.mjs
+        env:
+          STATS_TOKEN: ${{ secrets.STATS_TOKEN }}
+
+      - name: Fetch LeetCode stats
+        run: node scripts/fetch-leetcode.mjs
+
+      - name: Commit if changed
+        run: |
+          git add src/data/github.json src/data/leetcode.json
+          if git diff --cached --quiet; then
+            echo "No changes."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Update stats"
+            git push
+          fi

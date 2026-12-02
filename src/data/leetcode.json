@@ -1,0 +1,38 @@
+{
+  "sample": false,
+  "fetchedAt": "2026-12-02T12:36:58.339Z",
+  "username": "zxmry",
+  "solved": {
+    "total": 45,
+    "easy": 14,
+    "medium": 16,
+    "hard": 15
+  },
+  "streak": 1,
+  "recent": [
+    {
+      "title": "Serialize and Deserialize Binary Tree",
+      "slug": "serialize-and-deserialize-binary-tree",
+      "difficulty": "Hard",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Validate Binary Search Tree",
+      "slug": "validate-binary-search-tree",
+      "difficulty": "Medium",
+      "date": "2026-11-29"
+    },
+    {
+      "title": "Last Stone Weight",
+      "slug": "last-stone-weight",
+      "difficulty": "Easy",
+      "date": "2026-11-28"
+    },
+    {
+      "title": "LFU Cache",
+      "slug": "lfu-cache",
+      "difficulty": "Hard",
+      "date": "2026-11-27"
+    }
+  ]
+}

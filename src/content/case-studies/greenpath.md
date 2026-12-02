@@ -7,7 +7,7 @@ project: greenpath
 label: "Final Year Project"
 title: "GreenPath"
 summary: "A web app that finds a shorter order for a day's delivery stops, for small courier businesses and independent drivers in the Klang Valley, and shows the distance, fuel money and CO₂ it saves."
-role: "Team of two [ check: what was your part, and your teammate's? ]"
+role: "Team of two. I built the frontend, the Flask backend, the Genetic Algorithm and the RL research."
 timeline: "Two semesters (FYP1 and FYP2)"
 stack: "Python, Flask, SQLite, OSRM, Leaflet.js, Stable-Baselines3"
 media: "[ 30–60 second demo GIF: entering stops and seeing the optimised route on the map ]"
@@ -16,7 +16,7 @@ card:
   image: "[ Screenshot: GreenPath main screen ]"
   blurb: "Small couriers and independent drivers in the Klang Valley type in their stops, and GreenPath finds a shorter route using real road distances, then shows the fuel money and CO₂ saved."
   resultLabel: "My part"
-  result: "[ check: what you personally built ]"
+  result: "The frontend, the Flask backend, the Genetic Algorithm route solver and the reinforcement learning research."
   stack: "Python · Flask · Genetic Algorithm · OSRM · Leaflet.js"
 
 problem: "SME couriers and independent riders in the Klang Valley do many stops a day, and a bad stop order wastes distance, fuel and time. [ check: add one sentence on how they plan routes today, from your FYP research ]"
@@ -28,7 +28,7 @@ decisions:
   - title: "Live fuel prices, with a fallback."
     text: "FYP1 used a fixed RM 1.99 a litre. FYP2 pulls the weekly RON95, RON97 and Diesel prices from data.gov.my, and falls back to default prices if the API is down, so the app still works."
   - title: "Time windows as a check, not a rule."
-    text: "Drivers can set an earliest and latest arrival time per stop. The GA still optimises distance only, and the app then tells the driver which stops would be on time, early or late. Making them hard rules needs a different, harder problem (VRPTW), which I left for future work."
+    text: "Drivers can set an earliest and latest arrival time per stop. The GA still optimises distance only, and the app then tells the driver which stops would be on time, early or late. Making them hard rules needs a different, harder problem (VRPTW), which we left for future work."
 wentWrong:
   title: "My reinforcement learning agent lost to random guessing"
   text: "For FYP2 I tested whether a Deep Q-Network could replace the Genetic Algorithm. I built a training environment from the real Klang Valley road distances, and during training the reward clearly went up, so it looked like it was learning. But on a 5-stop test route the DQN averaged 95.9 km, worse than picking a random order (89.7 km), while the GA found 68.3 km. The lesson: a rising reward isn't the same as a good answer. DQN is built for problems that change over time, and a small fixed routing problem is exactly what evolutionary search is good at. So the GA stayed in the app, and the RL work became a research finding instead."
