@@ -1,0 +1,47 @@
+---
+// One project on the Home page. Every second card puts the picture on the right.
+import type { CollectionEntry } from 'astro:content';
+import Box from './Box.astro';
+import Text from './Text.astro';
+import ExtLink from './ExtLink.astro';
+import { profile } from '../lib/site';
+
+interface Props { study: CollectionEntry<'caseStudies'>; reverse?: boolean }
+const { study, reverse = false } = Astro.props;
+const d = study.data;
+const repo = profile.projects[d.project].repo;
+const number = String(d.order).padStart(2, '0');
+---
+<article class:list={['card', { reverse }]}>
+  <Box class="media" text={d.card.image} />
+  <div class="body">
+    <p class="label">{number} · {d.label}</p>
+    <h3 class="heading">{d.title}</h3>
+    <p class="muted"><Text value={d.card.blurb} /></p>
+    <p class="result"><strong>{d.card.resultLabel}:</strong> <Text value={d.card.result} /></p>
+    <p class="stack"><Text value={d.card.stack} /></p>
+    <div class="links">
+      <a href={`/work/${study.id}/`}>Read the story →</a>
+      <ExtLink href={repo}>GitHub</ExtLink>
+    </div>
+  </div>
+</article>
+
+<style>
+  .card { display: flex; flex-wrap: wrap; gap: 40px; align-items: center; }
+  .card.reverse { flex-direction: row-reverse; }
+  .card :global(.media) { flex: 1 1 440px; }
+  .body { flex: 1 1 380px; min-width: 0; }
+  .label { margin-bottom: 6px; }
+  h3 { margin: 0 0 12px; font-size: 26px; }
+  .muted { margin: 0 0 14px; }
+  .result { margin: 0 0 18px; font-size: 15px; }
+  .result strong { font-weight: 600; }
+  .stack { margin: 0 0 20px; font-size: 14px; color: var(--muted-2); }
+  .links { display: flex; gap: 22px; font-size: 15px; font-weight: 500; }
+  @media (max-width: 600px) {
+    .card { gap: 24px; }
+    .card :global(.media) { flex-basis: 100%; }
+    .body { flex-basis: 100%; }
+  }
+</style>

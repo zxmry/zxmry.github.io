@@ -1,0 +1,91 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ExtLink from '../components/ExtLink.astro';
+import EmailLink from '../components/EmailLink.astro';
+import ResumeLink from '../components/ResumeLink.astro';
+import Text from '../components/Text.astro';
+import { profile, isPlaceholder } from '../lib/site';
+
+// With a Formspree ID the form posts there. Without one, the small
+// script at the bottom opens the visitor's email app instead.
+const formspree = profile.formspreeId ? `https://formspree.io/f/${profile.formspreeId}` : '';
+const email = isPlaceholder(profile.email) ? '' : profile.email;
+---
+<Layout title="Contact · Ziyor" description="Get in touch with Ziyor about AI Engineering or Data Analytics internships." lowerBuildings={false}>
+  <section class="contact">
+    <div class="info">
+      <h1 class="heading">Let's talk.</h1>
+      <p class="muted">I'm looking for an AI Engineering or Data Analytics internship starting February 2027. If you have a role, a question about one of my projects, or just want to chat about data, send me a message.</p>
+      <div class="links">
+        <EmailLink />
+        <ExtLink href={profile.linkedin}>LinkedIn</ExtLink>
+        <ExtLink href={profile.github}>GitHub</ExtLink>
+        <ResumeLink>Download my resume (PDF)</ResumeLink>
+      </div>
+      <p class="hand reply">I usually reply within a day :)</p>
+    </div>
+
+    <form id="contact-form" action={formspree || undefined} method={formspree ? 'POST' : undefined} data-email={email}>
+      <div class="field">
+        <label for="name">Your name</label>
+        <input id="name" name="name" type="text" autocomplete="name" required />
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required />
+      </div>
+      <div class="field">
+        <label for="msg">Message</label>
+        <textarea id="msg" name="message" rows="6" required></textarea>
+      </div>
+      <button type="submit">Send message</button>
+      {!formspree && <p class="note">This opens your email app with the message filled in.</p>}
+    </form>
+  </section>
+
+  <div class="pager">
+    <a href="/">← Back home</a>
+    <span>Built by me in <Text value={profile.city} />, Malaysia.</span>
+  </div>
+</Layout>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement;
+  form.addEventListener('submit', (e) => {
+    if (form.getAttribute('action')) return; // Formspree handles it
+    e.preventDefault();
+    const to = form.dataset.email;
+    if (!to) { alert('Email address not set up yet.'); return; }
+    const data = new FormData(form);
+    const subject = `Hello from ${data.get('name')}`;
+    const body = `${data.get('message')}\n\n${data.get('name')} (${data.get('email')})`;
+    window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+</script>
+
+<style>
+  .contact { display: flex; flex-wrap: wrap; gap: 64px; padding: 80px 0 96px; }
+  .info { flex: 1 1 360px; min-width: 0; }
+  h1 { margin-bottom: 20px; font-size: clamp(38px, 6vw, 48px); line-height: 1.12; }
+  .muted { margin: 0 0 28px; }
+  .links { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; font-weight: 500; }
+  .reply { margin: 36px 0 0; font-size: 24px; color: var(--accent); transform: rotate(-1.5deg); }
+
+  form { flex: 1 1 420px; min-width: 0; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 36px; display: flex; flex-direction: column; gap: 20px; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  label { font-size: 14px; font-weight: 500; }
+  input, textarea { font: inherit; padding: 12px 14px; border: 1px solid #CFC7B8; border-radius: 6px; background: #FAF6EE; color: var(--text); }
+  textarea { resize: vertical; }
+  button { font: inherit; font-weight: 500; padding: 14px 22px; background: var(--text); color: var(--bg); border: 0; border-radius: 6px; cursor: pointer; align-self: flex-start; }
+  button:hover { background: var(--accent); }
+  .note { margin: -8px 0 0; font-size: 13px; color: var(--muted-3); }
+
+  .pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding: 32px 0 56px; border-top: 1px solid var(--border); }
+  .pager a { text-decoration: none; font-weight: 500; }
+  .pager span { font-size: 14px; color: var(--muted-3); }
+
+  @media (max-width: 600px) {
+    .contact { padding: 40px 0 56px; gap: 40px; }
+    form { padding: 24px 20px; }
+  }
+</style>

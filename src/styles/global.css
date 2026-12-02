@@ -46,7 +46,7 @@ img { max-width: 100%; }
 .container { max-width: 1040px; margin: 0 auto; padding: 0 32px; }
 @media (max-width: 600px) { .container { padding: 0 20px; } }
 
-.heading { font-family: var(--font-head); font-weight: 600; margin: 0; }
+.heading { font-family: var(--font-head); font-weight: 600; margin: 0; line-height: 1.2; }
 .label {
   font-family: var(--font-label);
   font-weight: 600;

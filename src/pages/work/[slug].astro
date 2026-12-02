@@ -1,0 +1,141 @@
+---
+// One page per case study: /work/bi/, /work/churn/, /work/greenpath/.
+// The text comes from src/content/case-studies/<slug>.md.
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Box from '../../components/Box.astro';
+import Text from '../../components/Text.astro';
+import ExtLink from '../../components/ExtLink.astro';
+import { profile } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const studies = (await getCollection('caseStudies')).sort((a, b) => a.data.order - b.data.order);
+  // "Next →" goes round in a circle: BI → Churn → GreenPath → BI
+  return studies.map((study, i) => ({
+    params: { slug: study.id },
+    props: { study, next: studies[(i + 1) % studies.length] },
+  }));
+}
+
+interface Props { study: CollectionEntry<'caseStudies'>; next: CollectionEntry<'caseStudies'> }
+const { study, next } = Astro.props;
+const d = study.data;
+const links = profile.projects[d.project];
+const nextName = { bi: 'BI Assistant', churn: 'Churn Prediction', greenpath: 'GreenPath' }[next.data.project];
+---
+<Layout title={`${d.title} · Ziyor`} description={d.summary.startsWith('[') ? `Case study: ${d.title}` : d.summary}>
+  <a class="back" href="/#work">← Back to all projects</a>
+
+  <header>
+    <p class="label">Case study · {d.label}</p>
+    <h1 class="heading">{d.title}</h1>
+    <p class="summary"><Text value={d.summary} /></p>
+  </header>
+
+  <dl class="meta">
+    <div><dt>My role</dt><dd><Text value={d.role} /></dd></div>
+    <div><dt>Timeline</dt><dd><Text value={d.timeline} /></dd></div>
+    <div><dt>Stack</dt><dd><Text value={d.stack} /></dd></div>
+    <div>
+      <dt>Links</dt>
+      <dd>
+        <ExtLink href={links.repo}>GitHub</ExtLink>
+        {links.demo && <> · <ExtLink href={links.demo}>Demo</ExtLink></>}
+      </dd>
+    </div>
+  </dl>
+
+  <Box class="demo" text={d.media} height={440} />
+
+  <section class="row">
+    <h2 class="heading">The problem</h2>
+    <p class="text"><Text value={d.problem} /></p>
+  </section>
+
+  <section class="row">
+    <h2 class="heading">How it works</h2>
+    <div class="text">
+      <Box text={d.diagram} height={220} />
+      <p class="after-box"><Text value={d.howItWorks} /></p>
+    </div>
+  </section>
+
+  <section class="row">
+    <h2 class="heading">Decisions I made</h2>
+    <div class="text decisions">
+      {d.decisions.map((x) => <p><strong><Text value={x.title} /></strong> <Text value={x.text} /></p>)}
+    </div>
+  </section>
+
+  <section class="wrong">
+    <p class="hand">what went wrong</p>
+    <h2 class="heading"><Text value={d.wentWrong.title} /></h2>
+    <p class="muted"><Text value={d.wentWrong.text} /></p>
+  </section>
+
+  <section class="row">
+    <h2 class="heading">Results</h2>
+    <div class="text results">
+      {d.results.map((r) => (
+        <div class="stat">
+          <p class="value"><Text value={r.value} /></p>
+          <p class="what"><Text value={r.label} /></p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="row last">
+    <h2 class="heading">If I did it again</h2>
+    <p class="text"><Text value={d.nextTime} /></p>
+  </section>
+
+  <div class="pager">
+    <a href="/#work">← All projects</a>
+    <a href={`/work/${next.id}/`}>Next: {nextName} →</a>
+  </div>
+</Layout>
+
+<style>
+  .back { display: inline-block; margin-top: 24px; font-size: 15px; text-decoration: none; color: var(--muted-2); }
+  header { padding: 32px 0 40px; max-width: 760px; }
+  header .label { font-size: 14px; margin-bottom: 10px; }
+  h1 { margin-bottom: 18px; font-size: clamp(36px, 6vw, 48px); line-height: 1.12; }
+  .summary { margin: 0; font-size: 20px; color: var(--muted); }
+
+  .meta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 22px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); font-size: 15px; }
+  dt { color: var(--muted-3); font-size: 13px; }
+  dd { margin: 4px 0 0; }
+
+  :global(.demo) { margin: 48px 0; }
+
+  .row { display: flex; flex-wrap: wrap; gap: 20px 48px; padding: 24px 0; }
+  .row h2 { flex: 1 1 220px; font-size: 28px; }
+  .text { flex: 999 1 480px; min-width: 0; margin: 0; color: var(--muted); }
+  .after-box { margin: 18px 0 0; }
+  .decisions { display: flex; flex-direction: column; gap: 18px; }
+  .decisions p { margin: 0; }
+  .decisions strong { color: var(--text); font-weight: 600; }
+  .last { padding-bottom: 72px; }
+
+  .wrong { margin: 32px 0; background: #E7E1EA; border-radius: 10px; padding: 36px 40px; }
+  .wrong .hand { margin: 0 0 6px; font-size: 26px; color: var(--heather); }
+  .wrong h2 { margin-bottom: 14px; font-size: 28px; }
+  .wrong .muted { margin: 0; }
+
+  .results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .stat { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 22px; }
+  .value { margin: 0; font-family: var(--font-head); font-size: 34px; color: var(--text); }
+  .what { margin: 4px 0 0; font-size: 15px; color: var(--muted-2); }
+
+  .pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding: 32px 0 56px; border-top: 1px solid var(--border); }
+  .pager a { text-decoration: none; font-weight: 500; }
+
+  @media (max-width: 700px) {
+    .meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .wrong { padding: 28px 22px; }
+  }
+  @media (max-width: 480px) {
+    .results { grid-template-columns: 1fr; }
+  }
+</style>

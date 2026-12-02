@@ -1,9 +1,143 @@
 ---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import ExtLink from '../components/ExtLink.astro';
+import EmailLink from '../components/EmailLink.astro';
+import ResumeLink from '../components/ResumeLink.astro';
+import Text from '../components/Text.astro';
+import { profile } from '../lib/site';
+import me from '../assets/images/real-photo.jpg';
+import castle from '../assets/images/castle-golden-hour.jpg';
+
+const studies = (await getCollection('caseStudies')).sort((a, b) => a.data.order - b.data.order);
+const lastUpdated = new Date().toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
 ---
 <Layout
   title="Ziyor · AI Engineering portfolio"
-  description="Ziyor, final-year CS student at IIUM, building small AI tools that turn messy data into decisions."
+  description="Ziyor, final-year Computer Science student at IIUM, building small AI tools that turn messy data into decisions people can use."
 >
-  <p style="padding: 120px 0 400px" class="muted">Stage 1: layout only. The real Home page comes in Stage 2.</p>
+  <section class="hero">
+    <div class="intro">
+      <p class="hi">Hi, I'm Ziyor.</p>
+      <h1 class="heading">I build small AI tools that turn messy data into decisions people can actually use.</h1>
+      <p class="muted lead">Final-year Computer Science student at IIUM (KICT), focusing on AI and data science. Right now I'm looking for an AI Engineering or Data Analytics internship starting February 2027.</p>
+      <div class="buttons">
+        <a class="btn solid" href="#work">See my work</a>
+        <a class="btn outline" href="/contact/">Say hello</a>
+      </div>
+    </div>
+    <figure class="me">
+      <Image src={me} alt="Ziyor in a dark suit, standing beside a project poster in a classroom" widths={[280, 560]} sizes="280px" loading="eager" />
+      <figcaption class="hand">me, probably debugging something (wishing I was on the Royal Mile)</figcaption>
+    </figure>
+  </section>
+
+  <figure class="banner">
+    <Image
+      src={castle}
+      alt="Edinburgh Castle on its rock above Princes Street at golden hour, with the Balmoral clock tower and Scott Monument"
+      widths={[640, 1040, 1600]}
+      sizes="(max-width: 1040px) 100vw, 976px"
+    />
+    <figcaption>
+      <span class="credit">Edinburgh Castle and Princes Street. Photo: <Text value={profile.photoCredits['castle-golden-hour']} /></span>
+      <span class="hand note">Edinburgh, one day.</span>
+    </figcaption>
+  </figure>
+
+  <section class="now">
+    <span class="label">Right now</span>
+    <span class="muted">Learning fine-tuning by building a small model with free tools. I write down what I learn every day.</span>
+    <a href="/learning-log/">See my learning log →</a>
+  </section>
+
+  <section id="work" class="work">
+    <h2 class="heading">Things I've built</h2>
+    <p class="intro-text">Three projects I'm proud of. Each one has a page explaining what I did, what broke, and what I learned.</p>
+    <div class="cards">
+      {studies.map((s, i) => <ProjectCard study={s} reverse={i % 2 === 1} />)}
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <h2 class="heading">A bit about me</h2>
+    <div class="muted">
+      <p><Text value="[ How you got into AI, in 2 sentences. Write it like you'd say it to a friend. ]" /></p>
+      <p>Outside of class I work part-time in retail. It taught me something my courses didn't: the people using a system don't care how clever it is, they care if it saves them time. I try to build with that in mind.</p>
+      <p>I enjoy the messy middle of a project: cleaning data, finding out why the model is wrong, and explaining the result to someone who isn't technical.</p>
+      <a href="/about/">More about me →</a>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2 class="heading">Let's talk</h2>
+    <p>I'm open to AI Engineering and Data Analytics internships from February 2027. Email is the fastest way to reach me. I usually reply within a day.</p>
+    <div class="contact-links">
+      <EmailLink />
+      <ExtLink href={profile.github}>GitHub</ExtLink>
+      <ExtLink href={profile.linkedin}>LinkedIn</ExtLink>
+      <ResumeLink>Resume (PDF)</ResumeLink>
+    </div>
+  </section>
+
+  <p class="built">Built by me in <Text value={profile.city} />, Malaysia. Last updated {lastUpdated}.</p>
 </Layout>
+
+<style>
+  .hero { display: flex; flex-wrap: wrap; align-items: center; gap: 56px; padding: 72px 0 88px; }
+  .intro { flex: 999 1 480px; min-width: 0; }
+  .hi { margin: 0 0 12px; font-size: 15px; color: var(--muted-2); }
+  h1 { font-size: clamp(34px, 6vw, 52px); line-height: 1.12; letter-spacing: -0.5px; }
+  .lead { margin: 24px 0 0; max-width: 560px; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
+  .btn { display: inline-block; text-decoration: none; border-radius: 6px; font-weight: 500; }
+  .btn.solid { padding: 13px 22px; background: var(--text); color: var(--bg); }
+  .btn.solid:hover { background: var(--accent); }
+  .btn.outline { padding: 12px 21px; border: 1px solid var(--text); }
+
+  .me { flex: 1 1 280px; margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .me img { width: 280px; height: 340px; object-fit: cover; border-radius: 4px; transform: rotate(-2deg); box-shadow: 0 1px 0 #D6CFC1; }
+  .me figcaption { margin-top: 8px; max-width: 320px; text-align: center; font-size: 24px; line-height: 1.25; color: var(--accent); transform: rotate(-2deg); }
+
+  .banner { margin: 8px 0 0; }
+  .banner img { display: block; width: 100%; height: 440px; object-fit: cover; object-position: center 38%; border-radius: 10px; }
+  .banner figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-top: 10px; }
+  .credit { font-size: 13px; color: var(--muted-3); }
+  .note { font-size: 24px; color: var(--heather); }
+
+  .now { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 22px 0; display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: baseline; margin-top: 16px; }
+  .now .label { font-size: 14px; }
+  .now .muted { flex: 1 1 400px; }
+  .now a { font-size: 15px; font-weight: 500; color: var(--accent); }
+
+  .work { padding: 96px 0 40px; }
+  .work h2, .about h2, .contact h2 { font-size: 36px; }
+  .work h2 { margin-bottom: 8px; }
+  .intro-text { margin: 0 0 56px; color: var(--muted-2); }
+  .cards { display: flex; flex-direction: column; gap: 72px; }
+
+  .about { display: flex; flex-wrap: wrap; gap: 48px; padding: 96px 0; }
+  .about h2 { flex: 1 1 220px; }
+  .about > div { flex: 999 1 480px; min-width: 0; }
+  .about p { margin: 0 0 18px; }
+  .about a { display: inline-block; margin-top: 4px; font-weight: 500; }
+
+  .contact { background: var(--accent); color: var(--bg); border-radius: 12px; padding: 56px 48px; margin-bottom: 48px; }
+  .contact h2 { margin-bottom: 12px; }
+  .contact p { margin: 0 0 28px; max-width: 560px; color: #D9D4C8; }
+  .contact-links { display: flex; flex-wrap: wrap; gap: 14px 32px; font-weight: 500; }
+  .contact-links :global(a) { color: var(--gold); }
+  .contact-links :global(a:hover) { color: var(--bg); }
+
+  .built { margin: 0; padding: 0 0 40px; font-size: 14px; color: var(--muted-3); }
+
+  @media (max-width: 600px) {
+    .hero { padding: 40px 0 56px; gap: 40px; }
+    .banner img { height: 260px; }
+    .work, .about { padding: 64px 0 32px; }
+    .about { gap: 20px; }
+    .contact { padding: 40px 24px; }
+  }
+</style>

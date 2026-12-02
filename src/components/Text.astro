@@ -1,0 +1,7 @@
+---
+// Prints text, turning any "[ … ]" part into a visible grey placeholder tag.
+// e.g. "Python, SQL, [ LLM API ]" → Python, SQL, <placeholder>
+interface Props { value: string }
+const parts = Astro.props.value.split(/(\[[^\]]*\])/).filter(Boolean);
+---
+{parts.map((p) => (p.startsWith('[') ? <span class="placeholder">{p}</span> : p))}

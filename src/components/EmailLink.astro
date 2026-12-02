@@ -1,0 +1,10 @@
+---
+// mailto: link to my email, or a placeholder tag until the email is filled in.
+import { profile, isPlaceholder } from '../lib/site';
+
+interface Props { class?: string; style?: string }
+const missing = isPlaceholder(profile.email);
+---
+{missing
+  ? <span class="placeholder">{profile.email}</span>
+  : <a href={`mailto:${profile.email}`} {...Astro.props}><slot>{profile.email}</slot></a>}
