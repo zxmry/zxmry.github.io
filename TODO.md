@@ -6,7 +6,7 @@ Everything here shows on the site as a grey `[ placeholder ]` tag until it's don
 - [x] `email`
 - [x] `linkedin`
 - [x] `leetcode`: zxmry
-- [ ] `city`: shown in "Built by me in …, Malaysia"
+- [x] `city`: Kuala Lumpur
 - [ ] `formspreeId`: optional. Empty means the contact form opens your email app
 - [ ] `photoCredits`: one credit for each Edinburgh photo
 - [x] GitHub links for all three projects
