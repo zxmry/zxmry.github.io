@@ -37,10 +37,12 @@ Drafted from your code, READMEs and FYP report. Every number came from those fil
 - [ ] About: your story, a caption for your photo, skills ("add yours"), the year you started at IIUM, internship company once confirmed, a hobby or two
 
 ## Learning log
-- [ ] Create the `STATS_TOKEN` secret on GitHub, then run Actions → Update stats (see README)
+- [x] `STATS_TOKEN` secret added, first stats run worked
 - [ ] Renew `STATS_TOKEN` before it expires
 - [ ] `learning-log.md`: the first entry is the LoRA example from the kit instructions. Keep it only if it's true for you.
-- [ ] GitHub numbers show `[ soon ]` until the first daily run
 
 ## Files
 - [x] `public/resume.pdf`
+
+## Still to do
+- [ ] Favicon: a blackletter "Z" (needs the UnifrakturMaguntia font file)
