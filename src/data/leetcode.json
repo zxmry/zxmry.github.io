@@ -1,15 +1,21 @@
 {
   "sample": false,
-  "fetchedAt": "2026-12-02T13:16:16.113Z",
+  "fetchedAt": "2026-12-03T22:56:25.788Z",
   "username": "zxmry",
   "solved": {
-    "total": 45,
-    "easy": 14,
+    "total": 46,
+    "easy": 15,
     "medium": 16,
     "hard": 15
   },
-  "streak": 1,
+  "streak": 2,
   "recent": [
+    {
+      "title": "Intersection of Two Arrays II",
+      "slug": "intersection-of-two-arrays-ii",
+      "difficulty": "Easy",
+      "date": "2026-12-02"
+    },
     {
       "title": "Serialize and Deserialize Binary Tree",
       "slug": "serialize-and-deserialize-binary-tree",
@@ -27,12 +33,6 @@
       "slug": "last-stone-weight",
       "difficulty": "Easy",
       "date": "2026-11-28"
-    },
-    {
-      "title": "LFU Cache",
-      "slug": "lfu-cache",
-      "difficulty": "Hard",
-      "date": "2026-11-27"
     }
   ]
 }
