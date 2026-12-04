@@ -1,15 +1,21 @@
 {
   "sample": false,
-  "fetchedAt": "2026-12-03T22:56:25.788Z",
+  "fetchedAt": "2026-12-04T12:09:11.616Z",
   "username": "zxmry",
   "solved": {
-    "total": 46,
+    "total": 47,
     "easy": 15,
-    "medium": 16,
+    "medium": 17,
     "hard": 15
   },
-  "streak": 2,
+  "streak": 1,
   "recent": [
+    {
+      "title": "Subarray Sum Equals K",
+      "slug": "subarray-sum-equals-k",
+      "difficulty": "Medium",
+      "date": "2026-12-04"
+    },
     {
       "title": "Intersection of Two Arrays II",
       "slug": "intersection-of-two-arrays-ii",
@@ -27,12 +33,6 @@
       "slug": "validate-binary-search-tree",
       "difficulty": "Medium",
       "date": "2026-11-29"
-    },
-    {
-      "title": "Last Stone Weight",
-      "slug": "last-stone-weight",
-      "difficulty": "Easy",
-      "date": "2026-11-28"
     }
   ]
 }
