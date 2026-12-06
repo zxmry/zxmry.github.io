@@ -1,15 +1,21 @@
 {
   "sample": false,
-  "fetchedAt": "2026-12-05T05:19:32.828Z",
+  "fetchedAt": "2026-12-06T04:56:25.459Z",
   "username": "zxmry",
   "solved": {
-    "total": 47,
+    "total": 48,
     "easy": 15,
     "medium": 17,
-    "hard": 15
+    "hard": 16
   },
-  "streak": 1,
+  "streak": 2,
   "recent": [
+    {
+      "title": "Longest Increasing Path in a Matrix",
+      "slug": "longest-increasing-path-in-a-matrix",
+      "difficulty": "Hard",
+      "date": "2026-12-05"
+    },
     {
       "title": "Subarray Sum Equals K",
       "slug": "subarray-sum-equals-k",
@@ -27,12 +33,6 @@
       "slug": "serialize-and-deserialize-binary-tree",
       "difficulty": "Hard",
       "date": "2026-12-01"
-    },
-    {
-      "title": "Validate Binary Search Tree",
-      "slug": "validate-binary-search-tree",
-      "difficulty": "Medium",
-      "date": "2026-11-29"
     }
   ]
 }
