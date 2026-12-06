@@ -129,5 +129,87 @@
       }
     ]
   },
-  "github": {}
+  "github": {
+    "2026-12-04": {
+      "GreenPathFYP": 5
+    },
+    "2026-05-31": {
+      "GreenPathFYP": 7
+    },
+    "2026-05-26": {
+      "GreenPathFYP": 2
+    },
+    "2026-05-25": {
+      "GreenPathFYP": 2
+    },
+    "2026-05-23": {
+      "GreenPathFYP": 4
+    },
+    "2026-05-22": {
+      "GreenPathFYP": 2
+    },
+    "2026-05-07": {
+      "GreenPathFYP": 2
+    },
+    "2026-04-29": {
+      "GreenPathFYP": 1
+    },
+    "2026-04-27": {
+      "GreenPathFYP": 1,
+      "zxmry": 3
+    },
+    "2026-10-07": {
+      "Churn-MlOps-Project": 9
+    },
+    "2026-10-05": {
+      "Churn-MlOps-Project": 1
+    },
+    "2026-10-03": {
+      "Churn-MlOps-Project": 11,
+      "business-ai-zam": 2
+    },
+    "2026-12-06": {
+      "zxmry.github.io": 2
+    },
+    "2026-12-02": {
+      "zxmry.github.io": 10
+    },
+    "2026-12-05": {
+      "ai-engineering-journey": 1,
+      "business-ai-zam": 1
+    },
+    "2026-12-01": {
+      "ai-engineering-journey": 1
+    },
+    "2026-11-28": {
+      "ai-engineering-journey": 1
+    },
+    "2026-11-25": {
+      "ai-engineering-journey": 1
+    },
+    "2026-11-22": {
+      "ai-engineering-journey": 1
+    },
+    "2026-11-19": {
+      "ai-engineering-journey": 1
+    },
+    "2026-11-18": {
+      "ai-engineering-journey": 1
+    },
+    "2026-10-04": {
+      "business-ai-zam": 3
+    },
+    "2026-08-21": {
+      "traffic-flow-prediction": 2
+    },
+    "2026-05-21": {
+      "SENADI_BM": 1
+    },
+    "2026-05-20": {
+      "SENADI_BM": 1
+    },
+    "2026-09-11": {
+      "ragqa-project": 1
+    }
+  }
 }
