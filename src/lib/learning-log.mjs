@@ -25,3 +25,34 @@ export function parseLog(markdown) {
   }
   return entries.sort((a, b) => b.date.localeCompare(a.date));
 }
+
+const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
+/**
+ * Turns src/data/activity.json (filled in daily by the fetch scripts) into
+ * extra Daily notes entries: one per day for LeetCode, one per day for GitHub.
+ */
+export function activityEntries(activity) {
+  const entries = [];
+  for (const [date, problems] of Object.entries(activity.leetcode ?? {})) {
+    entries.push({
+      date,
+      tag: 'LeetCode',
+      title: `Solved ${plural(problems.length, 'problem')}`,
+      note: problems.map((p) => `${p.title} (${p.difficulty})`).join(', '),
+      auto: true,
+    });
+  }
+  for (const [date, repos] of Object.entries(activity.github ?? {})) {
+    const total = Object.values(repos).reduce((a, b) => a + b, 0);
+    if (total === 0) continue;
+    entries.push({
+      date,
+      tag: 'Project',
+      title: `Pushed ${plural(total, 'commit')}`,
+      note: Object.entries(repos).map(([repo, n]) => `${repo} (${n})`).join(', '),
+      auto: true,
+    });
+  }
+  return entries;
+}

@@ -32,7 +32,7 @@ jobs:
 
       - name: Commit if changed
         run: |
-          git add src/data/github.json src/data/leetcode.json
+          git add src/data/github.json src/data/leetcode.json src/data/activity.json
           if git diff --cached --quiet; then
             echo "No changes."
           else

@@ -19,13 +19,15 @@ The raw answers are nested and noisy, so each script reshapes them into somethin
 
 ## 3. Save
 
-The cleaned data is written to `src/data/github.json` and `src/data/leetcode.json`. The workflow only makes a commit **if the files actually changed**.
+The cleaned data is written to `src/data/github.json` and `src/data/leetcode.json`.
+
+The scripts also keep a **daily history** in `src/data/activity.json`: which LeetCode problems I solved on each day, and how many commits I pushed to each public repo on each day. LeetCode only remembers my last 20 accepted problems, so the script **adds** new ones to the history instead of replacing it, skipping any it already has. Nothing is ever deleted, so the history keeps growing. Dates use Malaysia time, so a problem solved at 1am counts for the right day. The workflow only makes a commit **if the files actually changed**.
 
 **If something fails** (LeetCode changes its format, the network is down, the token expires), the script prints a warning and **keeps yesterday's file**. A broken fetch can never break the website, it just shows slightly older numbers. The page shows the date of the last successful update.
 
 ## 4. Build
 
-Astro builds the site into plain HTML. At build time the Learning log page reads the two JSON files and also parses `learning-log.md`, my daily notes file, into a list of entries (newest first). "Days logged" is just the number of different dates in that file. The only JavaScript sent to the browser is a few lines for the All / AI / LeetCode / Project filter buttons.
+Astro builds the site into plain HTML. At build time the Learning log page reads the two JSON files and also parses `learning-log.md`, my daily notes file, into a list of entries, adds one automatic entry per day from `activity.json` ("Solved 2 problems", "Pushed 5 commits"), and sorts everything newest first. Automatic entries are marked *auto* on the page. "Days logged" is just the number of different dates in that file. The only JavaScript sent to the browser is a few lines for the All / AI / LeetCode / Project filter buttons.
 
 ## 5. Deploy
 

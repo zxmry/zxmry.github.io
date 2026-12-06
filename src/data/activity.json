@@ -1,0 +1,133 @@
+{
+  "leetcode": {
+    "2026-12-06": [
+      {
+        "title": "Find Pivot Index",
+        "slug": "find-pivot-index",
+        "difficulty": "Easy"
+      }
+    ],
+    "2026-12-05": [
+      {
+        "title": "Longest Increasing Path in a Matrix",
+        "slug": "longest-increasing-path-in-a-matrix",
+        "difficulty": "Hard"
+      }
+    ],
+    "2026-12-04": [
+      {
+        "title": "Subarray Sum Equals K",
+        "slug": "subarray-sum-equals-k",
+        "difficulty": "Medium"
+      }
+    ],
+    "2026-12-02": [
+      {
+        "title": "Intersection of Two Arrays II",
+        "slug": "intersection-of-two-arrays-ii",
+        "difficulty": "Easy"
+      }
+    ],
+    "2026-12-01": [
+      {
+        "title": "Serialize and Deserialize Binary Tree",
+        "slug": "serialize-and-deserialize-binary-tree",
+        "difficulty": "Hard"
+      }
+    ],
+    "2026-11-29": [
+      {
+        "title": "Validate Binary Search Tree",
+        "slug": "validate-binary-search-tree",
+        "difficulty": "Medium"
+      }
+    ],
+    "2026-11-28": [
+      {
+        "title": "Last Stone Weight",
+        "slug": "last-stone-weight",
+        "difficulty": "Easy"
+      }
+    ],
+    "2026-11-27": [
+      {
+        "title": "LFU Cache",
+        "slug": "lfu-cache",
+        "difficulty": "Hard"
+      }
+    ],
+    "2026-11-26": [
+      {
+        "title": "Add Two Numbers",
+        "slug": "add-two-numbers",
+        "difficulty": "Medium"
+      },
+      {
+        "title": "Kth Largest Element in a Stream",
+        "slug": "kth-largest-element-in-a-stream",
+        "difficulty": "Easy"
+      }
+    ],
+    "2026-11-24": [
+      {
+        "title": "Maximal Rectangle",
+        "slug": "maximal-rectangle",
+        "difficulty": "Hard"
+      },
+      {
+        "title": "Search a 2D Matrix",
+        "slug": "search-a-2d-matrix",
+        "difficulty": "Medium"
+      }
+    ],
+    "2026-11-23": [
+      {
+        "title": "Largest Rectangle in Histogram",
+        "slug": "largest-rectangle-in-histogram",
+        "difficulty": "Hard"
+      }
+    ],
+    "2026-11-22": [
+      {
+        "title": "Set Matrix Zeroes",
+        "slug": "set-matrix-zeroes",
+        "difficulty": "Medium"
+      },
+      {
+        "title": "Linked List Cycle",
+        "slug": "linked-list-cycle",
+        "difficulty": "Easy"
+      }
+    ],
+    "2026-11-21": [
+      {
+        "title": "Word Search II",
+        "slug": "word-search-ii",
+        "difficulty": "Hard"
+      },
+      {
+        "title": "Spiral Matrix",
+        "slug": "spiral-matrix",
+        "difficulty": "Medium"
+      },
+      {
+        "title": "Matrix Diagonal Sum",
+        "slug": "matrix-diagonal-sum",
+        "difficulty": "Easy"
+      }
+    ],
+    "2026-11-20": [
+      {
+        "title": "First Missing Positive",
+        "slug": "first-missing-positive",
+        "difficulty": "Hard"
+      },
+      {
+        "title": "Rotate Image",
+        "slug": "rotate-image",
+        "difficulty": "Medium"
+      }
+    ]
+  },
+  "github": {}
+}

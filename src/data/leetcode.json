@@ -1,15 +1,21 @@
 {
   "sample": false,
-  "fetchedAt": "2026-12-06T04:56:25.459Z",
+  "fetchedAt": "2026-12-06T11:38:31.248Z",
   "username": "zxmry",
   "solved": {
-    "total": 48,
-    "easy": 15,
+    "total": 49,
+    "easy": 16,
     "medium": 17,
     "hard": 16
   },
-  "streak": 2,
+  "streak": 3,
   "recent": [
+    {
+      "title": "Find Pivot Index",
+      "slug": "find-pivot-index",
+      "difficulty": "Easy",
+      "date": "2026-12-06"
+    },
     {
       "title": "Longest Increasing Path in a Matrix",
       "slug": "longest-increasing-path-in-a-matrix",
@@ -27,12 +33,6 @@
       "slug": "intersection-of-two-arrays-ii",
       "difficulty": "Easy",
       "date": "2026-12-02"
-    },
-    {
-      "title": "Serialize and Deserialize Binary Tree",
-      "slug": "serialize-and-deserialize-binary-tree",
-      "difficulty": "Hard",
-      "date": "2026-12-01"
     }
   ]
 }

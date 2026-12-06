@@ -1,7 +1,8 @@
-// Quick checks for the two bits of logic that are easy to get wrong.
+// Quick checks for the bits of logic that are easy to get wrong.
 // Run with: npm test
 import assert from 'node:assert/strict';
-import { parseLog } from '../src/lib/learning-log.mjs';
+import { parseLog, activityEntries } from '../src/lib/learning-log.mjs';
+import { addSolve, addCommits, malaysiaDate } from './activity.mjs';
 import { currentStreak } from './fetch-leetcode.mjs';
 
 // --- learning-log parser ---
@@ -37,5 +38,17 @@ assert.equal(currentStreak(cal, today), 3, 'streak can end yesterday');
 assert.equal(currentStreak({ ...cal, [ts('2026-12-02')]: 1 }, today), 4, 'today counts');
 assert.equal(currentStreak({ [ts('2026-11-29')]: 1 }, today), 0, 'gap breaks the streak');
 assert.equal(currentStreak({}, today), 0);
+
+// --- daily activity history ---
+const act = { leetcode: {}, github: {} };
+assert.equal(addSolve(act, '2026-12-05', { title: 'Two Sum', slug: 'two-sum', difficulty: 'Easy' }), true);
+assert.equal(addSolve(act, '2026-12-05', { title: 'Two Sum', slug: 'two-sum', difficulty: 'Easy' }), false, 'no duplicates');
+addCommits(act, '2026-12-05', 'repo-a', 2);
+addCommits(act, '2026-12-05', 'repo-b', 1);
+addCommits(act, '2026-12-05', 'repo-a', 3); // later count replaces the earlier one
+const auto = activityEntries(act);
+assert.deepEqual(auto.map((e) => e.title), ['Solved 1 problem', 'Pushed 4 commits']);
+assert.equal(auto[1].note, 'repo-a (3), repo-b (1)');
+assert.equal(malaysiaDate(new Date('2026-12-05T17:30:00Z')), '2026-12-06', '1:30am in KL is the next day');
 
 console.log('All checks passed.');

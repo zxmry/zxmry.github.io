@@ -5,6 +5,7 @@
 // If anything goes wrong, the old JSON is kept and the script exits cleanly,
 // so a failed fetch can never break the website build.
 import fs from 'node:fs';
+import { load, save, addCommits, malaysiaDate } from './activity.mjs';
 
 const OUT = 'src/data/github.json';
 const profile = JSON.parse(fs.readFileSync('src/data/profile.json', 'utf8'));
@@ -16,6 +17,10 @@ const query = `query($login: String!) {
       contributionCalendar {
         totalContributions
         weeks { contributionDays { date contributionCount } }
+      }
+      commitContributionsByRepository(maxRepositories: 50) {
+        repository { name isPrivate }
+        contributions(first: 100) { nodes { occurredAt commitCount } }
       }
     }
   }
@@ -32,7 +37,8 @@ async function main() {
   });
   if (!res.ok) throw new Error(`GitHub answered HTTP ${res.status}`);
   const json = await res.json();
-  const calendar = json?.data?.user?.contributionsCollection?.contributionCalendar;
+  const collection = json?.data?.user?.contributionsCollection;
+  const calendar = collection?.contributionCalendar;
   if (!calendar) throw new Error(`Unexpected response: ${JSON.stringify(json).slice(0, 300)}`);
 
   // Clean: flatten weeks into one simple list of { date, count }.
@@ -48,6 +54,14 @@ async function main() {
     days,
   };
   fs.writeFileSync(OUT, JSON.stringify(data, null, 2) + '\n');
+
+  // Commits per repo per day, for the Daily notes. Private repos stay private.
+  const activity = load();
+  for (const { repository, contributions } of collection.commitContributionsByRepository ?? []) {
+    if (repository.isPrivate) continue;
+    for (const c of contributions.nodes) addCommits(activity, malaysiaDate(new Date(c.occurredAt)), repository.name, c.commitCount);
+  }
+  save(activity);
   console.log(`GitHub: ${data.total} contributions over ${days.length} days saved to ${OUT}`);
 }
 

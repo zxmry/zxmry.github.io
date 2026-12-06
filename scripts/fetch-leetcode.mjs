@@ -6,6 +6,7 @@
 // old JSON is kept and the script exits cleanly, so the build never breaks.
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
+import { load, save, addSolve, malaysiaDate } from './activity.mjs';
 
 const OUT = 'src/data/leetcode.json';
 const URL = 'https://leetcode.com/graphql';
@@ -57,10 +58,11 @@ async function main() {
         submitStatsGlobal { acSubmissionNum { difficulty count } }
         userCalendar { submissionCalendar }
       }
-      recentAcSubmissionList(username: $username, limit: 10) { title titleSlug timestamp }
+      recentAcSubmissionList(username: $username, limit: 20) { title titleSlug timestamp }
     }`,
     { username },
   );
+  const activity = load();
   const user = stats.matchedUser;
   if (!user) throw new Error(`LeetCode user "${username}" not found`);
 
@@ -70,19 +72,20 @@ async function main() {
   const calendar = JSON.parse(user.userCalendar.submissionCalendar || '{}');
   if (typeof solved.All !== 'number') throw new Error('Solved counts missing, the format may have changed');
 
-  // 3. Recent problems don't include difficulty, so ask once per unique problem.
+  // 3. Recent problems don't include difficulty, so ask once per unique problem
+  //    (remembering answers, so a problem solved twice is only looked up once).
+  const difficulty = new Map(Object.values(activity.leetcode).flat().map((p) => [p.slug, p.difficulty]));
   const recent = [];
-  const seen = new Set();
+  let added = 0;
   for (const s of stats.recentAcSubmissionList ?? []) {
-    if (seen.has(s.titleSlug) || recent.length === 4) continue;
-    seen.add(s.titleSlug);
-    const q = await gql(`query($slug: String!) { question(titleSlug: $slug) { difficulty } }`, { slug: s.titleSlug });
-    recent.push({
-      title: s.title,
-      slug: s.titleSlug,
-      difficulty: q.question?.difficulty ?? 'Unknown',
-      date: new Date(Number(s.timestamp) * 1000).toISOString().slice(0, 10),
-    });
+    if (!difficulty.has(s.titleSlug)) {
+      const q = await gql(`query($slug: String!) { question(titleSlug: $slug) { difficulty } }`, { slug: s.titleSlug });
+      difficulty.set(s.titleSlug, q.question?.difficulty ?? 'Unknown');
+    }
+    const problem = { title: s.title, slug: s.titleSlug, difficulty: difficulty.get(s.titleSlug) };
+    const date = malaysiaDate(new Date(Number(s.timestamp) * 1000));
+    if (addSolve(activity, date, problem)) added++;
+    if (recent.length < 4 && !recent.some((r) => r.slug === problem.slug)) recent.push({ ...problem, date });
   }
 
   const data = {
@@ -94,7 +97,8 @@ async function main() {
     recent,
   };
   fs.writeFileSync(OUT, JSON.stringify(data, null, 2) + '\n');
-  console.log(`LeetCode: ${data.solved.total} solved, ${data.streak}-day streak saved to ${OUT}`);
+  save(activity);
+  console.log(`LeetCode: ${data.solved.total} solved, ${data.streak}-day streak saved to ${OUT}; ${added} new problems added to the daily log`);
 }
 
 // Only run when called directly (`node scripts/fetch-leetcode.mjs`), not when the test imports it.
