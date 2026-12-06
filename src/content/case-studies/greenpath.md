@@ -1,7 +1,7 @@
 ---
 # Edit the text below. Anything in [ brackets ] shows on the site as a grey placeholder.
-# Facts come from ~/Documents/FYP (README.md, config.py, models/results_real.json)
-# and ~/Documents/FYP Document/GreenPath_FYP2_Full_Report.docx.
+# Facts come from github.com/zxmry/GreenPathFYP (README.md and code, up to the
+# 4 Dec 2026 update), models/results_real.json and the FYP2 report.
 order: 3
 project: greenpath
 label: "Final Year Project"
@@ -9,7 +9,7 @@ title: "GreenPath"
 summary: "A web app that finds a shorter order for a day's delivery stops, for small courier businesses and independent drivers in the Klang Valley, and shows the distance, fuel money and CO₂ it saves."
 role: "Team of two. I built the frontend, the Flask backend, the Genetic Algorithm and the RL research."
 timeline: "Two semesters (FYP1 and FYP2)"
-stack: "Python, Flask, SQLite, OSRM, Leaflet.js, Stable-Baselines3"
+stack: "Python, Flask, SQLite / Postgres, OSRM, Leaflet.js, Stable-Baselines3"
 media: "[ 30–60 second demo GIF: entering stops and seeing the optimised route on the map ]"
 
 card:
@@ -21,14 +21,14 @@ card:
 
 problem: "SME couriers and independent riders in the Klang Valley do many stops a day, and a bad stop order wastes distance, fuel and time. [ check: add one sentence on how they plan routes today, from your FYP research ]"
 diagram: "[ Simple diagram: addresses → coordinates (Nominatim) → road distances (OSRM) → Genetic Algorithm → best order → map + savings ]"
-howItWorks: "The driver types in addresses. GreenPath turns them into coordinates with OpenStreetMap's Nominatim and gets real road distances between every pair of stops from OSRM. A Genetic Algorithm then searches for the shortest order: it keeps a population of 100 routes, mixes good ones together, makes small random swaps, and repeats for 50 generations. The result is shown on a Leaflet map next to the original order, with time, fuel cost and CO₂ worked out for the driver's own vehicle."
+howItWorks: "The driver types in addresses. GreenPath turns them into coordinates with OpenStreetMap's Nominatim and gets real road distances and driving times between every pair of stops from OSRM. A Genetic Algorithm then searches for the shortest order: it keeps a population of 100 routes, mixes good ones together, makes small random swaps, and repeats for 50 generations. If it can't beat the order the driver typed, it keeps that order, so the app never makes a route worse. The result is shown on a Leaflet map next to the original order, with time, fuel cost and CO₂ worked out for the driver's own vehicle."
 decisions:
-  - title: "Different numbers for each vehicle."
-    text: "In FYP1 every vehicle used the same speed, CO₂ rate and fuel use, so a motorcycle and a van got identical results. In FYP2 each vehicle has its own values: for example 0.06 kg of CO₂ per km for a motorcycle against 0.35 for a van."
-  - title: "Live fuel prices, with a fallback."
-    text: "FYP1 used a fixed RM 1.99 a litre. FYP2 pulls the weekly RON95, RON97 and Diesel prices from data.gov.my, and falls back to default prices if the API is down, so the app still works."
+  - title: "Numbers that match the vehicle and agree with each other."
+    text: "In FYP1 every vehicle used the same values and a fixed RM 1.99 a litre, so a motorcycle and a van got identical results. Now there are four vehicles (motorcycle, car, van, truck), each with its own fuel use and traffic factor, and fuel prices come weekly from data.gov.my with a fallback if the API is down. CO₂ is worked out from the fuel actually burned, so the CO₂ and fuel cost can never disagree: about 0.09 kg per km for a motorcycle against 0.32 for a van."
+  - title: "Checking the GA against the perfect answer."
+    text: "A Genetic Algorithm gives a good route, not a guaranteed best one. For up to 10 stops the exact best route can be found instantly with the Held-Karp algorithm, so the app computes it too and reports how far the GA's route is from it. That turns \"I think it's good\" into a number I can check."
   - title: "Time windows as a check, not a rule."
-    text: "Drivers can set an earliest and latest arrival time per stop. The GA still optimises distance only, and the app then tells the driver which stops would be on time, early or late. Making them hard rules needs a different, harder problem (VRPTW), which we left for future work."
+    text: "Drivers can set an earliest and latest arrival time per stop. The GA still optimises distance only, and the app then replays the route leg by leg with real driving times and tells the driver which stops would be on time, early or late. Making them hard rules needs a different, harder problem (VRPTW), which we left for future work."
 wentWrong:
   title: "My reinforcement learning agent lost to random guessing"
   text: "For FYP2 I tested whether a Deep Q-Network could replace the Genetic Algorithm. I built a training environment from the real Klang Valley road distances, and during training the reward clearly went up, so it looked like it was learning. But on a 5-stop test route the DQN averaged 95.9 km, worse than picking a random order (89.7 km), while the GA found 68.3 km. The lesson: a rising reward isn't the same as a good answer. DQN is built for problems that change over time, and a small fixed routing problem is exactly what evolutionary search is good at. So the GA stayed in the app, and the RL work became a research finding instead."

@@ -1,6 +1,6 @@
 ---
 # Edit the text below. Anything in [ brackets ] shows on the site as a grey placeholder.
-# Facts come from ~/Business_AI (README.md, PLAN.md, ROADMAP.md, ai.py, data.py, tests).
+# Facts come from github.com/zxmry/business-ai-zam (README.md, PLAN.md, ROADMAP.md, ai.py, data.py, tests), up to the 5 Dec 2026 update.
 order: 1
 project: bi
 label: "LLM app"
@@ -15,7 +15,7 @@ card:
   image: "[ Screenshot: BI Assistant answering a question ]"
   blurb: "Upload business data, ask questions in plain English, and get back an answer with a chart. I built the whole pipeline: from the question, to the SQL, to the chart. Most of it also works with no AI at all."
   resultLabel: "Result"
-  result: "31 automated tests run on every push. 4 of its 5 pages work with no API key."
+  result: "32 automated tests run on every push. 4 of its 5 pages work with no API key."
   stack: "Python · Claude API · DuckDB · Streamlit"
 
 problem: "Lots of people have their sales data in a spreadsheet but don't know SQL, so every question (\"which region sold the most last month?\") means waiting for someone else to pull the numbers. I wanted a tool where you just ask. [ check: is there a real person or moment that gave you this idea? ]"
@@ -32,7 +32,7 @@ wentWrong:
   title: "My AI app didn't work without AI credit"
   text: "The first version was just a chat box, and my API account had no credit, so the whole app was an error message. Instead of waiting, I treated it as a design problem. I made the app open cleanly with no key, showing a friendly \"AI paused\" message instead of crashing. I added a clearly labelled demo mode with real numbers from the sample data. And I built the four offline pages. It ended up a better tool, because most questions don't need an LLM at all."
 results:
-  - value: "31"
+  - value: "32"
     label: "automated tests (SQL guard, file loading, the AI loop with a fake client, the app pages), run on GitHub on every push"
   - value: "4 of 5"
     label: "pages work fully offline, with no API key or credit"
