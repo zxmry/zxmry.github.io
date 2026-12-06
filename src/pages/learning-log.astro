@@ -16,12 +16,17 @@ const entries = [...parseLog(fs.readFileSync('learning-log.md', 'utf8')), ...act
   .sort((a, b) => b.date.localeCompare(a.date));
 const daysLogged = new Set(entries.map((e) => e.date)).size;
 
+// Keep the page short: only the 10 newest entries of each topic are shown.
+const PER_TAG = 10;
+const shown: Record<string, number> = {};
+const latest = entries.filter((e) => (shown[e.tag] = (shown[e.tag] ?? 0) + 1) <= PER_TAG);
+
 const lc = leetcode.solved;
 const stats = [
   { value: leetcode.sample ? null : lc.total, label: 'LeetCode problems solved' },
   { value: leetcode.sample ? null : `${leetcode.streak} ${leetcode.streak === 1 ? 'day' : 'days'}`, label: 'Current LeetCode streak' },
   { value: github.sample ? null : github.total, label: 'GitHub contributions in the last year' },
-  { value: daysLogged, label: 'Days logged below' },
+  { value: daysLogged, label: 'Days logged' },
 ];
 
 const bars = [
@@ -100,14 +105,14 @@ const leetcodeUrl = `https://leetcode.com/u/${profile.leetcode}/`;
 
   <section>
     <h2 class="heading tight">Daily notes</h2>
-    <p class="sub">Short, honest notes I write the same day, plus what I solved and pushed each day. Entries marked <em>auto</em> are added from LeetCode and GitHub.</p>
+    <p class="sub">Short, honest notes I write the same day, plus what I solved and pushed each day. Entries marked <em>auto</em> are added from LeetCode and GitHub. Showing the 10 most recent for each topic.</p>
     <div class="filters" role="group" aria-label="Filter notes by topic">
       {['All', ...TAGS].map((t, i) => (
         <button type="button" data-filter={t} aria-pressed={i === 0 ? 'true' : 'false'}>{t}</button>
       ))}
     </div>
     <div class="entries">
-      {entries.map((e) => (
+      {latest.map((e) => (
         <article data-tag={e.tag}>
           <div class="when">
             <p class="date"><time datetime={e.date}>{prettyDate(e.date)}</time></p>
