@@ -27,7 +27,7 @@ The scripts also keep a **daily history** in `src/data/activity.json`: which Lee
 
 ## 4. Build
 
-Astro builds the site into plain HTML. At build time the Learning log page reads the two JSON files and also parses `learning-log.md`, my daily notes file, into a list of entries, adds one automatic entry per day from `activity.json` ("Solved 2 problems", "Pushed 5 commits"), and sorts everything newest first. Automatic entries are marked *auto* on the page. "Days logged" is just the number of different dates in that file. The only JavaScript sent to the browser is a few lines for the All / AI / LeetCode / Project filter buttons.
+Astro builds the site into plain HTML. At build time the Learning log page reads the two JSON files and also parses `learning-log.md`, my daily notes file, into a list of entries, adds one automatic entry per day from `activity.json` ("Solved 2 problems", "Pushed 5 commits"), and sorts everything newest first. Automatic entries are marked *auto* on the page. "Days logged" is the number of different dates in the list. The only JavaScript sent to the browser is a few lines for the All / AI / LeetCode / Project filter buttons.
 
 ## 5. Deploy
 
