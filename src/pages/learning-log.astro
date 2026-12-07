@@ -10,9 +10,12 @@ import { parseLog, activityEntries, TAGS } from '../lib/learning-log.mjs';
 import github from '../data/github.json';
 import leetcode from '../data/leetcode.json';
 import activity from '../data/activity.json';
+import journey from '../data/journey.json';
+
+const journeyName = journey.repo.split('/')[1];
 
 // My handwritten notes first, then what the daily job saw on LeetCode and GitHub.
-const entries = [...parseLog(fs.readFileSync('learning-log.md', 'utf8')), ...activityEntries(activity)]
+const entries = [...parseLog(fs.readFileSync('learning-log.md', 'utf8')), ...activityEntries(activity, journeyName)]
   .sort((a, b) => b.date.localeCompare(a.date));
 const daysLogged = new Set(entries.map((e) => e.date)).size;
 
@@ -104,6 +107,25 @@ const leetcodeUrl = `https://leetcode.com/u/${profile.leetcode}/`;
   </section>
 
   <section>
+    <div class="section-head">
+      <h2 class="heading">AI engineering journey</h2>
+      <ExtLink href={profile.journey}>github.com/{journey.repo} →</ExtLink>
+    </div>
+    <div class="card box journey">
+      <p class="label">Latest · Project {journey.latest.number} of {journey.total}</p>
+      <h3 class="heading">
+        <ExtLink href={journey.latest.url}>{journey.latest.name}</ExtLink>
+      </h3>
+      <p class="muted">{journey.latest.summary}</p>
+      <p class="small">
+        {journey.done} of {journey.total} projects done{journey.next && <>, next up: {journey.next}</>}.
+        {journey.latest.date && <> Added {prettyDate(journey.latest.date)}.</>}
+        {' '}<ExtLink href={profile.journey}>See all projects on GitHub →</ExtLink>
+      </p>
+    </div>
+  </section>
+
+  <section>
     <h2 class="heading tight">Daily notes</h2>
     <p class="sub">Short, honest notes I write the same day, plus what I solved and pushed each day. Entries marked <em>auto</em> are added from LeetCode and GitHub. Showing the 10 most recent for each topic.</p>
     <div class="filters" role="group" aria-label="Filter notes by topic">
@@ -178,6 +200,11 @@ const leetcodeUrl = `https://leetcode.com/u/${profile.leetcode}/`;
   .recent { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; font-size: 15px; }
   .recent li { display: flex; justify-content: space-between; gap: 12px; }
   .note { margin: 18px 0 0; font-size: 22px; color: var(--heather); }
+  .journey .label { margin-bottom: 6px; }
+  .journey h3 { margin: 0 0 10px; font-size: 26px; }
+  .journey h3 :global(a) { text-decoration: none; }
+  .journey h3 :global(a:hover) { text-decoration: underline; }
+  .journey .muted { margin: 0; max-width: 760px; }
 
   .sub { margin: 0 0 22px; color: var(--muted-2); font-size: 15px; }
   .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }

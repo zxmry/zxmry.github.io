@@ -11,6 +11,8 @@ A GitHub Actions workflow (`.github/workflows/update-stats.yml`) runs on a sched
 - `scripts/fetch-github.mjs` asks GitHub's GraphQL API for my contribution calendar over the last 365 days. GitHub needs a token for this. The token is stored as a repository **secret** called `STATS_TOKEN`, so it never appears in the code or on the website.
 - `scripts/fetch-leetcode.mjs` asks LeetCode for my solved counts, my submission calendar and my recent accepted problems. LeetCode has no official API, so it uses the same public GraphQL endpoint the LeetCode website itself uses. This runs on GitHub's server, not in the visitor's browser.
 
+- `scripts/fetch-journey.mjs` reads my **AI Engineering Journey** repo (one small project at a time). It finds the latest finished project from the progress table in the repo's README, takes the "What this shows" paragraph from that project's own README, and saves it to `src/data/journey.json`. Each commit to that repo also becomes an AI entry in the Daily notes, and "Add project 08: …" commits get that project's one-line description.
+
 ## 2. Clean
 
 The raw answers are nested and noisy, so each script reshapes them into something simple:

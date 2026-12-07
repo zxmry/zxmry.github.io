@@ -8,9 +8,18 @@
   "city": "Kuala Lumpur",
   "formspreeId": "",
   "projects": {
-    "bi":        { "repo": "https://github.com/zxmry/business-ai-zam", "demo": "" },
-    "churn":     { "repo": "https://github.com/zxmry/Churn-MlOps-Project", "demo": "https://churn-mlops-pbf8.onrender.com" },
-    "greenpath": { "repo": "https://github.com/zxmry/GreenPathFYP", "demo": "" }
+    "bi": {
+      "repo": "https://github.com/zxmry/business-ai-zam",
+      "demo": ""
+    },
+    "churn": {
+      "repo": "https://github.com/zxmry/Churn-MlOps-Project",
+      "demo": "https://churn-mlops-pbf8.onrender.com"
+    },
+    "greenpath": {
+      "repo": "https://github.com/zxmry/GreenPathFYP",
+      "demo": ""
+    }
   },
   "photoCredits": {
     "castle-golden-hour": "[ credit ]",
@@ -18,5 +27,6 @@
     "castle-aerial": "[ credit ]",
     "scott-monument": "[ credit ]",
     "calton-hill": "[ credit ]"
-  }
+  },
+  "journey": "https://github.com/zxmry/ai-engineering-journey"
 }

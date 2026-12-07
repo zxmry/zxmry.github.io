@@ -14,7 +14,7 @@ My personal portfolio: three project case studies, an About page, a contact form
 
 | What | File |
 |---|---|
-| My email, links, LeetCode username, photo credits | `src/data/profile.json` |
+| My email, links, LeetCode username, journey repo, photo credits | `src/data/profile.json` |
 | Case study text | `src/content/case-studies/*.md` |
 | Daily notes | `learning-log.md` |
 | Colours and fonts | `src/styles/global.css` |

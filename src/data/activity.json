@@ -212,5 +212,63 @@
     "2026-09-11": {
       "ragqa-project": 1
     }
+  },
+  "journey": {
+    "2026-12-07": [
+      {
+        "sha": "e19f09d",
+        "message": "Add project 08: structured output with validation and retry",
+        "note": "JSON extraction with validation and retry"
+      }
+    ],
+    "2026-12-05": [
+      {
+        "sha": "a9235f6",
+        "message": "Add project 07: prompting strategies scored",
+        "note": "Zero-shot vs few-shot vs chain-of-thought, scored"
+      }
+    ],
+    "2026-12-01": [
+      {
+        "sha": "d08b8c7",
+        "message": "Add project 06: sampling playground",
+        "note": "Temperature, top-k, top-p"
+      }
+    ],
+    "2026-11-28": [
+      {
+        "sha": "b5bab6f",
+        "message": "Add project 05: tiny GPT trained on a laptop",
+        "note": "A full transformer trained on a laptop"
+      }
+    ],
+    "2026-11-25": [
+      {
+        "sha": "e52a184",
+        "message": "Add project 04: self-attention in numpy",
+        "note": "How tokens look at each other"
+      }
+    ],
+    "2026-11-22": [
+      {
+        "sha": "64666ec",
+        "message": "Add project 03: bigram language model",
+        "note": "Next-token prediction is the whole game"
+      }
+    ],
+    "2026-11-19": [
+      {
+        "sha": "dfff298",
+        "message": "Add project 02: semantic search with embeddings",
+        "note": "Meaning as vectors, cosine similarity"
+      }
+    ],
+    "2026-11-18": [
+      {
+        "sha": "246ec38",
+        "message": "Add project 01: BPE tokenizer from scratch",
+        "note": "Text becomes tokens; token count is not word count"
+      }
+    ]
   }
 }

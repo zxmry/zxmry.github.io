@@ -30,10 +30,14 @@ const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
 /**
  * Turns src/data/activity.json (filled in daily by the fetch scripts) into
- * extra Daily notes entries: one per day for LeetCode, one per day for GitHub.
+ * extra Daily notes entries: one per commit to my AI engineering journey repo,
+ * one per day for LeetCode, and one per day for my other GitHub commits.
  */
-export function activityEntries(activity) {
+export function activityEntries(activity, journeyRepo = '') {
   const entries = [];
+  for (const [date, commits] of Object.entries(activity.journey ?? {})) {
+    for (const c of commits) entries.push({ date, tag: 'AI', title: c.message, note: c.note, auto: true });
+  }
   for (const [date, problems] of Object.entries(activity.leetcode ?? {})) {
     entries.push({
       date,
@@ -43,7 +47,9 @@ export function activityEntries(activity) {
       auto: true,
     });
   }
-  for (const [date, repos] of Object.entries(activity.github ?? {})) {
+  for (const [date, allRepos] of Object.entries(activity.github ?? {})) {
+    // The journey repo already has its own AI entries above, so don't count it twice.
+    const repos = Object.fromEntries(Object.entries(allRepos).filter(([repo]) => repo !== journeyRepo));
     const total = Object.values(repos).reduce((a, b) => a + b, 0);
     if (total === 0) continue;
     entries.push({
