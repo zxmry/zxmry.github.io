@@ -127,6 +127,13 @@
         "slug": "rotate-image",
         "difficulty": "Medium"
       }
+    ],
+    "2026-12-08": [
+      {
+        "title": "Burst Balloons",
+        "slug": "burst-balloons",
+        "difficulty": "Hard"
+      }
     ]
   },
   "github": {

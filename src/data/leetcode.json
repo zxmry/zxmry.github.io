@@ -1,15 +1,21 @@
 {
   "sample": false,
-  "fetchedAt": "2026-12-07T12:02:23.237Z",
+  "fetchedAt": "2026-12-08T09:05:48.236Z",
   "username": "zxmry",
   "solved": {
-    "total": 49,
+    "total": 50,
     "easy": 16,
     "medium": 17,
-    "hard": 16
+    "hard": 17
   },
-  "streak": 3,
+  "streak": 1,
   "recent": [
+    {
+      "title": "Burst Balloons",
+      "slug": "burst-balloons",
+      "difficulty": "Hard",
+      "date": "2026-12-08"
+    },
     {
       "title": "Find Pivot Index",
       "slug": "find-pivot-index",
@@ -27,12 +33,6 @@
       "slug": "subarray-sum-equals-k",
       "difficulty": "Medium",
       "date": "2026-12-04"
-    },
-    {
-      "title": "Intersection of Two Arrays II",
-      "slug": "intersection-of-two-arrays-ii",
-      "difficulty": "Easy",
-      "date": "2026-12-02"
     }
   ]
 }
