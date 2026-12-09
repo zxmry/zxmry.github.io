@@ -134,6 +134,13 @@
         "slug": "burst-balloons",
         "difficulty": "Hard"
       }
+    ],
+    "2026-12-09": [
+      {
+        "title": "Missing Number",
+        "slug": "missing-number",
+        "difficulty": "Easy"
+      }
     ]
   },
   "github": {
@@ -166,13 +173,13 @@
       "zxmry": 3
     },
     "2026-10-07": {
-      "Churn-MlOps-Project": 9
+      "Churn-MlOps-Project": 18
     },
     "2026-10-05": {
-      "Churn-MlOps-Project": 1
+      "Churn-MlOps-Project": 2
     },
     "2026-10-03": {
-      "Churn-MlOps-Project": 11,
+      "Churn-MlOps-Project": 22,
       "business-ai-zam": 2
     },
     "2026-12-06": {
@@ -222,6 +229,9 @@
     "2026-12-07": {
       "zxmry.github.io": 1,
       "ai-engineering-journey": 1
+    },
+    "2026-12-08": {
+      "Churn-MlOps-Project": 8
     }
   },
   "journey": {

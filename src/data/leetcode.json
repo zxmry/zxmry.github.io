@@ -1,15 +1,21 @@
 {
   "sample": false,
-  "fetchedAt": "2026-12-08T09:05:48.236Z",
+  "fetchedAt": "2026-12-09T08:41:29.238Z",
   "username": "zxmry",
   "solved": {
-    "total": 50,
-    "easy": 16,
+    "total": 51,
+    "easy": 17,
     "medium": 17,
     "hard": 17
   },
-  "streak": 1,
+  "streak": 2,
   "recent": [
+    {
+      "title": "Missing Number",
+      "slug": "missing-number",
+      "difficulty": "Easy",
+      "date": "2026-12-09"
+    },
     {
       "title": "Burst Balloons",
       "slug": "burst-balloons",
@@ -27,12 +33,6 @@
       "slug": "longest-increasing-path-in-a-matrix",
       "difficulty": "Hard",
       "date": "2026-12-05"
-    },
-    {
-      "title": "Subarray Sum Equals K",
-      "slug": "subarray-sum-equals-k",
-      "difficulty": "Medium",
-      "date": "2026-12-04"
     }
   ]
 }
