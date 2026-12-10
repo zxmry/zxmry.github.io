@@ -7,12 +7,13 @@ label: "LLM app"
 title: "AI Business Intelligence Assistant"
 summary: "A tool where you upload a CSV or Excel file, ask a question in normal English, and get back the answer, the SQL behind it, and a chart."
 role: "Solo, everything"
-timeline: "[ check: how long it took. Git shows commits on 3–4 Oct 2026 ]"
+timeline: "About 2–3 weeks"
 stack: "Python, Streamlit, DuckDB, Claude API"
 media: "[ 30–60 second demo GIF or video ]"
 
 card:
-  image: "[ Screenshot: BI Assistant answering a question ]"
+  image: ../../assets/images/bi-overview.webp
+  imageAlt: "The BI Assistant Overview page for a 500-row sales file: row and column counts, missing cells, a table describing each column, and a note about outliers in revenue"
   blurb: "Upload business data, ask questions in plain English, and get back an answer with a chart. I built the whole pipeline: from the question, to the SQL, to the chart. Most of it also works with no AI at all."
   resultLabel: "Result"
   result: "32 automated tests run on every push. 4 of its 5 pages work with no API key."

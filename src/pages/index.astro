@@ -15,12 +15,12 @@ const studies = (await getCollection('caseStudies')).sort((a, b) => a.data.order
 const lastUpdated = new Date().toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
 ---
 <Layout
-  title="Ziyor · AI Engineering portfolio"
-  description="Ziyor, final-year Computer Science student at IIUM, building small AI tools that turn messy data into decisions people can use."
+  title="Zamri · AI Engineering portfolio"
+  description="Zamri, final-year Computer Science student at IIUM, building small AI tools that turn messy data into decisions people can use."
 >
   <section class="hero">
     <div class="intro">
-      <p class="hi">Hi, I'm Ziyor.</p>
+      <p class="hi">Hi, I'm Zamri.</p>
       <h1 class="heading">I build small AI tools that turn messy data into decisions people can actually use.</h1>
       <p class="muted lead">Final-year Computer Science student at IIUM (KICT), focusing on AI and data science. Right now I'm looking for an AI Engineering or Data Analytics internship starting February 2027.</p>
       <div class="buttons">
@@ -29,7 +29,7 @@ const lastUpdated = new Date().toLocaleDateString('en-GB', { month: 'long', year
       </div>
     </div>
     <figure class="me">
-      <Image src={me} alt="Ziyor in a dark suit, standing beside a project poster in a classroom" widths={[280, 560]} sizes="280px" loading="eager" />
+      <Image src={me} alt="Zamri in a dark suit, standing beside a project poster in a classroom" widths={[280, 560]} sizes="280px" loading="eager" />
       <figcaption class="hand">me, probably debugging something (wishing I was on the Royal Mile)</figcaption>
     </figure>
   </section>
@@ -64,7 +64,7 @@ const lastUpdated = new Date().toLocaleDateString('en-GB', { month: 'long', year
   <section id="about" class="about">
     <h2 class="heading">A bit about me</h2>
     <div class="muted">
-      <p><Text value="[ How you got into AI, in 2 sentences. Write it like you'd say it to a friend. ]" /></p>
+      <p>I didn't fall in love with AI because of a course. Honestly, the first few ML classes just felt like formulas to me. It changed when I started working at the shop. I lead a small team, and every day it's the same things: sales targets, promotions, who sold how much, stock counts at the end of the shift. One day I was counting stock by hand again and thought, "Why am I doing this like it's 1999? Can't a model just tell me what will run out first?"</p>
       <p>Outside of class I work part-time in retail. It taught me something my courses didn't: the people using a system don't care how clever it is, they care if it saves them time. I try to build with that in mind.</p>
       <p>I enjoy the messy middle of a project: cleaning data, finding out why the model is wrong, and explaining the result to someone who isn't technical.</p>
       <a href="/about/">More about me →</a>

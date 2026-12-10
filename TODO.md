@@ -8,7 +8,7 @@ Everything here shows on the site as a grey `[ placeholder ]` tag until it's don
 - [x] `leetcode`: zxmry
 - [x] `city`: Kuala Lumpur
 - [ ] `formspreeId`: optional. Empty means the contact form opens your email app
-- [ ] `photoCredits`: one credit for each Edinburgh photo
+- [x] `photoCredits`: Google
 - [x] GitHub links for all three projects
 - [x] Churn live demo link (Render). It sleeps when idle, so open it once before an interview.
 
@@ -16,25 +16,28 @@ Everything here shows on the site as a grey `[ placeholder ]` tag until it's don
 Drafted from your code, READMEs and FYP report. Every number came from those files.
 
 **BI Assistant (`bi.md`)**
-- [ ] `timeline`: git only shows commits on 3–4 Oct 2026. How long did it really take?
+- [x] `timeline`: about 2–3 weeks
 - [ ] `problem`: is there a real person or moment that gave you the idea?
 - [ ] `nextTime`: once you have API credit, test the AI on real questions and add the accuracy as a result
-- [ ] Demo GIF/video and a screenshot for the Home card
+- [x] Screenshot for the Home card
+- [ ] Demo GIF/video, and the "how it works" diagram
 
 **Churn (`churn.md`)**
-- [ ] `timeline`: git shows 3–7 Oct 2026
-- [ ] Demo GIF of the Retention Console, and a pipeline diagram for the Home card
+- [x] `timeline`: about 2–3 weeks
+- [x] Pipeline diagram for the Home card
+- [ ] Demo GIF of the Retention Console, and the "how it works" diagram
   (idea: `~/ML_Ops/reports/drift.png` could also go on the page)
 
 **GreenPath (`greenpath.md`)**
 - [x] `role` and `card.result`: frontend, Flask backend, GA and RL research
 - [ ] Vehicle parameters, live fuel prices and time windows are described without "I". If you built any of them, you can claim them.
 - [ ] `problem`: add one sentence on how couriers plan routes today, from your FYP research
-- [ ] Demo GIF and a screenshot of the main screen
+- [x] Screenshot of the main screen
+- [ ] Demo GIF, and the "how it works" diagram
 
 ## Home and About text (`src/pages/index.astro`, `src/pages/about.astro`)
-- [ ] Home "A bit about me": how you got into AI, in 2 sentences
-- [ ] About: your story, a caption for your photo, skills ("add yours"), the year you started at IIUM, internship company once confirmed, a hobby or two
+- [x] Home "A bit about me"
+- [x] About: story, photo caption, skills, start year
 
 ## Learning log
 - [x] `STATS_TOKEN` secret added, first stats run worked

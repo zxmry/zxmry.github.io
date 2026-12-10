@@ -7,12 +7,13 @@ label: "MLOps"
 title: "Customer Churn Prediction, end to end"
 summary: "A model that predicts which customers of a UK online shop will stop buying in the next 90 days, wrapped in a full pipeline so it can be retrained, tracked and served like a real product."
 role: "Solo, everything"
-timeline: "[ check: how long it took. Git shows 3–7 Oct 2026 ]"
+timeline: "About 2–3 weeks"
 stack: "Python, scikit-learn, MLflow, FastAPI, Docker"
 media: "[ 30–60 second demo GIF or video of the Retention Console ]"
 
 card:
-  image: "[ Simple pipeline diagram you drew ]"
+  image: ../../assets/images/churn-pipeline.png
+  imageAlt: "Churn pipeline in three stages. Build: raw data, features, train, registry, export. Ship: pull request, CI, merge, Render build, live API. Watch and improve: prediction log, drift check, challenger, then promote only if better"
   blurb: "Not just a notebook: a full pipeline that trains, tracks experiments, serves the model through an API, and watches for drift, so it could actually be used by a real team."
   resultLabel: "Result"
   result: "PR-AUC 0.691 on held-out months. If a team can only call 10% of customers, 73% of the ones it picks really do churn (1.49× the base rate)."

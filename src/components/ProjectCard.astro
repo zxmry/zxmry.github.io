@@ -1,7 +1,7 @@
 ---
 // One project on the Home page. Every second card puts the picture on the right.
 import type { CollectionEntry } from 'astro:content';
-import Box from './Box.astro';
+import { Image } from 'astro:assets';
 import Text from './Text.astro';
 import ExtLink from './ExtLink.astro';
 import { profile } from '../lib/site';
@@ -13,7 +13,7 @@ const repo = profile.projects[d.project].repo;
 const number = String(d.order).padStart(2, '0');
 ---
 <article class:list={['card', { reverse }]}>
-  <Box class="media" text={d.card.image} />
+  <Image class="media" src={d.card.image} alt={d.card.imageAlt} widths={[480, 960, 1600]} sizes="(max-width: 600px) 100vw, 520px" />
   <div class="body">
     <p class="label">{number} · {d.label}</p>
     <h3 class="heading">{d.title}</h3>
@@ -30,7 +30,7 @@ const number = String(d.order).padStart(2, '0');
 <style>
   .card { display: flex; flex-wrap: wrap; gap: 40px; align-items: center; }
   .card.reverse { flex-direction: row-reverse; }
-  .card :global(.media) { flex: 1 1 440px; }
+  .media { flex: 1 1 440px; min-width: 0; height: auto; border: 1px solid var(--border); border-radius: 8px; }
   .body { flex: 1 1 380px; min-width: 0; }
   .label { margin-bottom: 6px; }
   h3 { margin: 0 0 12px; font-size: 26px; }
@@ -41,7 +41,7 @@ const number = String(d.order).padStart(2, '0');
   .links { display: flex; gap: 22px; font-size: 15px; font-weight: 500; }
   @media (max-width: 600px) {
     .card { gap: 24px; }
-    .card :global(.media) { flex-basis: 100%; }
+    .media { flex-basis: 100%; }
     .body { flex-basis: 100%; }
   }
 </style>

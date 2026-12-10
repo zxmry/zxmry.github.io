@@ -1,4 +1,4 @@
-# Ziyor · AI Engineering portfolio
+# Zamri · AI Engineering portfolio
 
 Live at **https://zxmry.github.io**
 

@@ -1,6 +1,6 @@
 # How to use this kit in Claude Code
 
-1. Unzip this folder somewhere on your computer (for example `Documents/ziyor-portfolio`).
+1. Unzip this folder somewhere on your computer (for example `Documents/zamri-portfolio`).
 2. Optional: put your resume in this folder as `resume.pdf`.
 3. Open a terminal in the folder and run `git init`, then `claude`.
 4. In Claude Code, type:

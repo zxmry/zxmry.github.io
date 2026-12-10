@@ -1,11 +1,11 @@
 ---
-description: Build Ziyor's Edinburgh-themed AI Engineering portfolio website from the design reference, with auto-updating GitHub and LeetCode stats
+description: Build Zamri's Edinburgh-themed AI Engineering portfolio website from the design reference, with auto-updating GitHub and LeetCode stats
 argument-hint: "[optional: which stage to start from, e.g. 'stage 3']"
 ---
 
 # Build my portfolio website
 
-You are building my personal portfolio website (I'm Ziyor, a final-year Computer Science student at IIUM, targeting AI Engineering / Data Analytics internships). The design is already finished. Your job is to turn it into a real, fast, deployable website that matches it closely, and to set up the daily data pipeline for my Learning log.
+You are building my personal portfolio website (I'm Zamri, a final-year Computer Science student at IIUM, targeting AI Engineering / Data Analytics internships). The design is already finished. Your job is to turn it into a real, fast, deployable website that matches it closely, and to set up the daily data pipeline for my Learning log.
 
 If I passed an argument ($ARGUMENTS), start from that stage. Otherwise start from Stage 0.
 
@@ -42,7 +42,7 @@ Everything is in `design-reference/`:
 | Footer | `#1E2A3A` | night skyline footer |
 
 Fonts (Google Fonts):
-- **UnifrakturMaguntia**: the "Ziyor" logo in the nav ONLY.
+- **UnifrakturMaguntia**: the "Zamri" logo in the nav ONLY.
 - **Cormorant Garamond** 600: headings.
 - **Cinzel** 500/600: small labels (e.g. "RIGHT NOW", "01 · LLM APP", "CASE STUDY · MLOPS").
 - **Inter** 400/500/600: body text.
@@ -69,7 +69,7 @@ Create `src/data/profile.json`. Every link and personal detail on the site reads
 
 ```json
 {
-  "name": "Ziyor",
+  "name": "Zamri",
   "email": "[ your email ]",
   "linkedin": "[ LinkedIn URL ]",
   "github": "https://github.com/zxmry",

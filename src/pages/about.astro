@@ -17,27 +17,32 @@ const someday = [
   { src: calton, alt: 'Old stone buildings of Edinburgh seen past the columns of a monument on Calton Hill', caption: 'Calton Hill at sunset', rotate: -0.5, position: 'center 60%', credit: c['calton-hill'] },
 ];
 const skills = [
-  { title: 'Comfortable with', text: 'Python, pandas, scikit-learn, SQL, [ add yours ]' },
+  { title: 'Comfortable with', text: 'Python, pandas, scikit-learn, SQL, Git, testing with pytest' },
   { title: 'Used in projects', text: 'MLflow, Docker, FastAPI, Flask, Streamlit, DuckDB, Claude API, GitHub Actions' },
   { title: 'Learning now', text: 'Fine-tuning small models with free tools' },
 ];
 const timeline = [
-  { when: 'Feb 2027', what: 'Starting a 6-month internship [ company, once confirmed ]' },
+  { when: 'Feb 2027', what: 'Starting a 6-month internship' },
   { when: '2026', what: 'Built the BI Assistant and the churn MLOps pipeline. Finished GreenPath (FYP).' },
-  { when: '[ year ]', what: 'Started BSc Computer Science at IIUM (KICT)' },
+  { when: '2022', what: 'Started BSc Computer Science at IIUM (KICT)' },
 ];
 ---
-<Layout title="About · Ziyor" description="About Ziyor: final-year CS student at IIUM who likes figuring out why the numbers look wrong.">
+<Layout title="About · Zamri" description="About Zamri: final-year CS student at IIUM who likes figuring out why the numbers look wrong.">
   <section class="intro">
     <figure class="me">
-      <Image src={me} alt="Ziyor smiling and pointing at a sponsor wall at a career fair" widths={[280, 560]} sizes="280px" loading="eager" />
-      <figcaption class="hand"><Text value="[ a short caption ]" /></figcaption>
+      <Image src={me} alt="Zamri smiling and pointing at a sponsor wall at a career fair" widths={[280, 560]} sizes="280px" loading="eager" />
+      <figcaption class="hand">another job hunting day</figcaption>
     </figure>
     <div class="story">
       <h1 class="heading">I like figuring out why the numbers look wrong.</h1>
-      <p><Text value={'[ Your story in your own words: how you first got into AI or data. A specific moment is better than "I\'ve always been passionate about technology". ]'} /></p>
-      <p>I'm in my final year of Computer Science at IIUM, specialising in AI and data science. Most of what I know about building things properly came from my own projects, not just assignments.</p>
-      <p>I also work part-time in retail. Watching real customers and real stock problems every week makes me care more about whether a tool is actually useful, not just whether it's clever.</p>
+      <p>I didn't fall in love with AI because of a course. Honestly, the first few ML classes just felt like formulas to me.</p>
+      <p>It changed when I started working at the shop. I lead a small team, and every day it's the same things: sales targets, promotions, who sold how much, stock counts at the end of the shift. One day I was counting stock by hand again and thought, "Why am I doing this like it's 1999? Can't a model just tell me what will run out first?"</p>
+      <p>That question stuck with me.</p>
+      <p>So I started building. My first project was messy. The data was dirty, my code kept breaking, and I almost quit more than once. But when the thing finally ran and gave me an answer I could actually use, I felt something I never felt in class. It wasn't just a grade, it was something real that I made.</p>
+      <p>That's when I understood. AI isn't about being smart or following hype. It's about taking a problem you're tired of and making it a bit easier for yourself and for other people.</p>
+      <p>Now when I'm explaining a phone to a customer, I see patterns everywhere. What people ask, what they buy, what goes wrong. My shop job isn't a side thing anymore. It's where my ideas come from.</p>
+      <p>I'm still a student. I'm still looking for my internship, and I still get things wrong. But I'm not chasing AI because it's popular. I'm doing it because I like building things that work.</p>
+      <p>And I think that's enough reason to keep going.</p>
     </div>
   </section>
 
@@ -64,7 +69,7 @@ const timeline = [
 
   <section class="block">
     <h2 class="heading tight">Places I want to see in Edinburgh</h2>
-    <p class="sub">My someday list. Photos: {someday.map((p, i) => <>{i > 0 && ', '}<Text value={p.credit} /></>)}</p>
+    <p class="sub">My someday list. Photos: {[...new Set(someday.map((p) => p.credit))].join(', ')}</p>
     <div class="polaroids">
       {someday.map((p) => <Polaroid class="pol" src={p.src} alt={p.alt} caption={p.caption} rotate={p.rotate} position={p.position} />)}
     </div>
@@ -73,7 +78,7 @@ const timeline = [
   <section class="block away">
     <h2 class="heading">Away from the laptop</h2>
     <div class="away-body">
-      <p class="muted">One place I really want to visit one day is Edinburgh: the old stone streets, the castle sitting on its rock, and the view from the top of Arthur's Seat. It's also where the colours of this site come from. <Text value="[ add a hobby or two of your own ]" /></p>
+      <p class="muted">One place I really want to visit one day is Edinburgh: the old stone streets, the castle sitting on its rock, and the view from the top of Arthur's Seat. It's also where the colours of this site come from.</p>
       <Polaroid src={arthurs} alt="View over Edinburgh from the cliffs of Arthur's Seat under a cloudy sky" caption="The view from Arthur's Seat. I'll climb it one day." rotate={-1} height={260} class="postcard" />
       <p class="credit">Photo: <Text value={c['arthurs-seat-view']} /></p>
     </div>

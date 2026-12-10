@@ -6,7 +6,7 @@ import { z } from 'astro/zod';
 
 const caseStudies = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/case-studies' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     order: z.number(),
     project: z.enum(['bi', 'churn', 'greenpath']), // key in profile.json → repo/demo links
     label: z.string(),       // "LLM app"
@@ -18,7 +18,8 @@ const caseStudies = defineCollection({
     media: z.string(),       // demo GIF/video (placeholder text for now)
     // Card on the Home page
     card: z.object({
-      image: z.string(),
+      image: image(),
+      imageAlt: z.string(),
       blurb: z.string(),
       resultLabel: z.string(), // "Result" or "My part"
       result: z.string(),

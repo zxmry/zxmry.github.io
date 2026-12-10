@@ -13,7 +13,8 @@ stack: "Python, Flask, SQLite / Postgres, OSRM, Leaflet.js, Stable-Baselines3"
 media: "[ 30–60 second demo GIF: entering stops and seeing the optimised route on the map ]"
 
 card:
-  image: "[ Screenshot: GreenPath main screen ]"
+  image: ../../assets/images/greenpath-main.webp
+  imageAlt: "GreenPath main screen: a form for adding delivery stops beside a map of Kuala Lumpur"
   blurb: "Small couriers and independent drivers in the Klang Valley type in their stops, and GreenPath finds a shorter route using real road distances, then shows the fuel money and CO₂ saved."
   resultLabel: "My part"
   result: "The frontend, the Flask backend, the Genetic Algorithm route solver and the reinforcement learning research."
