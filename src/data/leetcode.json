@@ -1,15 +1,27 @@
 {
   "sample": false,
-  "fetchedAt": "2026-12-09T08:41:29.238Z",
+  "fetchedAt": "2026-12-10T12:10:39.951Z",
   "username": "zxmry",
   "solved": {
-    "total": 51,
+    "total": 53,
     "easy": 17,
-    "medium": 17,
-    "hard": 17
+    "medium": 18,
+    "hard": 18
   },
-  "streak": 2,
+  "streak": 3,
   "recent": [
+    {
+      "title": "Regular Expression Matching",
+      "slug": "regular-expression-matching",
+      "difficulty": "Hard",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Sort Colors",
+      "slug": "sort-colors",
+      "difficulty": "Medium",
+      "date": "2026-12-10"
+    },
     {
       "title": "Missing Number",
       "slug": "missing-number",
@@ -21,18 +33,6 @@
       "slug": "burst-balloons",
       "difficulty": "Hard",
       "date": "2026-12-08"
-    },
-    {
-      "title": "Find Pivot Index",
-      "slug": "find-pivot-index",
-      "difficulty": "Easy",
-      "date": "2026-12-06"
-    },
-    {
-      "title": "Longest Increasing Path in a Matrix",
-      "slug": "longest-increasing-path-in-a-matrix",
-      "difficulty": "Hard",
-      "date": "2026-12-05"
     }
   ]
 }

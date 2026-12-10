@@ -141,6 +141,18 @@
         "slug": "missing-number",
         "difficulty": "Easy"
       }
+    ],
+    "2026-12-10": [
+      {
+        "title": "Regular Expression Matching",
+        "slug": "regular-expression-matching",
+        "difficulty": "Hard"
+      },
+      {
+        "title": "Sort Colors",
+        "slug": "sort-colors",
+        "difficulty": "Medium"
+      }
     ]
   },
   "github": {
@@ -232,6 +244,9 @@
     },
     "2026-12-08": {
       "Churn-MlOps-Project": 8
+    },
+    "2026-12-10": {
+      "zxmry.github.io": 1
     }
   },
   "journey": {
