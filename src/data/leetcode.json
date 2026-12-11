@@ -1,15 +1,21 @@
 {
   "sample": false,
-  "fetchedAt": "2026-12-10T12:10:39.951Z",
+  "fetchedAt": "2026-12-11T12:54:48.365Z",
   "username": "zxmry",
   "solved": {
-    "total": 53,
-    "easy": 17,
+    "total": 54,
+    "easy": 18,
     "medium": 18,
     "hard": 18
   },
-  "streak": 3,
+  "streak": 4,
   "recent": [
+    {
+      "title": "Invert Binary Tree",
+      "slug": "invert-binary-tree",
+      "difficulty": "Easy",
+      "date": "2026-12-11"
+    },
     {
       "title": "Regular Expression Matching",
       "slug": "regular-expression-matching",
@@ -27,12 +33,6 @@
       "slug": "missing-number",
       "difficulty": "Easy",
       "date": "2026-12-09"
-    },
-    {
-      "title": "Burst Balloons",
-      "slug": "burst-balloons",
-      "difficulty": "Hard",
-      "date": "2026-12-08"
     }
   ]
 }

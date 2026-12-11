@@ -1,15 +1,15 @@
 {
-  "fetchedAt": "2026-12-10T12:10:41.018Z",
+  "fetchedAt": "2026-12-11T12:54:49.259Z",
   "repo": "zxmry/ai-engineering-journey",
-  "done": 8,
+  "done": 9,
   "total": 16,
   "latest": {
-    "number": "08",
-    "name": "Structured output",
-    "shows": "JSON extraction with validation and retry",
-    "summary": "Code cannot read \"Here is your JSON:\" followed by a friendly note. It needs an exact shape: these keys, these types, this date format. This project turns 6 messy customer messages into order JSON in three ways (hope, validate and retry, constrained decoding) and counts how many replies a program could actually use.",
-    "url": "https://github.com/zxmry/ai-engineering-journey/tree/HEAD/08-structured-output",
-    "date": "2026-12-07"
+    "number": "09",
+    "name": "RAG",
+    "shows": "Answer questions from my notes, with sources",
+    "summary": "A model only knows its training data. It has never seen your notes. RAG (retrieval-augmented generation) fixes that without training: search the notes for the pieces closest to the question, paste them into the prompt, and ask the model to answer from them. The notes here describe an invented workshop, so the model cannot know them.",
+    "url": "https://github.com/zxmry/ai-engineering-journey/tree/HEAD/09-rag",
+    "date": "2026-12-11"
   },
-  "next": "RAG"
+  "next": "Evals"
 }

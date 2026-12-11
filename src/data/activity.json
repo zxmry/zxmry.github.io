@@ -153,6 +153,13 @@
         "slug": "sort-colors",
         "difficulty": "Medium"
       }
+    ],
+    "2026-12-11": [
+      {
+        "title": "Invert Binary Tree",
+        "slug": "invert-binary-tree",
+        "difficulty": "Easy"
+      }
     ]
   },
   "github": {
@@ -247,6 +254,11 @@
     },
     "2026-12-10": {
       "zxmry.github.io": 1
+    },
+    "2026-12-11": {
+      "GreenPathFYP": 1,
+      "zxmry.github.io": 4,
+      "ai-engineering-journey": 3
     }
   },
   "journey": {
@@ -304,6 +316,23 @@
         "sha": "246ec38",
         "message": "Add project 01: BPE tokenizer from scratch",
         "note": "Text becomes tokens; token count is not word count"
+      }
+    ],
+    "2026-12-11": [
+      {
+        "sha": "f403069",
+        "message": "Tidy project 08 README",
+        "note": "JSON extraction with validation and retry"
+      },
+      {
+        "sha": "794756e",
+        "message": "Remove build log from curriculum",
+        "note": ""
+      },
+      {
+        "sha": "4ca0cc2",
+        "message": "Add project 09: RAG over local notes with sources",
+        "note": "Answer questions from my notes, with sources"
       }
     ]
   }
