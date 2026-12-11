@@ -45,6 +45,13 @@ const nextName = { bi: 'BI Assistant', churn: 'Churn Prediction', greenpath: 'Gr
     </div>
   </dl>
 
+  <section class="demo">
+    <h2 class="heading">See it work</h2>
+    <!-- Videos live in public/demos/, named after the project. preload="none": nothing downloads until you press play. -->
+    <video controls playsinline preload="none" width="1920" height="1080" poster={`/demos/${d.project}.webp`} src={`/demos/${d.project}.mp4`} aria-label={`Video demo of ${d.title}`}></video>
+    <p>About one minute, with background music.</p>
+  </section>
+
   <section class="row">
     <h2 class="heading">The problem</h2>
     <p class="text"><Text value={d.problem} /></p>
@@ -104,6 +111,11 @@ const nextName = { bi: 'BI Assistant', churn: 'Churn Prediction', greenpath: 'Gr
   .meta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 0 0 24px; padding: 22px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); font-size: 15px; }
   dt { color: var(--muted-3); font-size: 13px; }
   dd { margin: 4px 0 0; }
+
+  .demo { padding: 24px 0; }
+  .demo h2 { margin-bottom: 18px; font-size: 28px; }
+  .demo video { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; }
+  .demo p { margin: 10px 0 0; font-size: 14px; color: var(--muted-2); }
 
   .row { display: flex; flex-wrap: wrap; gap: 20px 48px; padding: 24px 0; }
   .row h2 { flex: 1 1 220px; font-size: 28px; }
