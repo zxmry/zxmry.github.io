@@ -15,7 +15,6 @@ const caseStudies = defineCollection({
     role: z.string(),
     timeline: z.string(),
     stack: z.string(),
-    media: z.string(),       // demo GIF/video (placeholder text for now)
     // Card on the Home page
     card: z.object({
       image: image(),

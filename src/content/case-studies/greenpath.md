@@ -10,7 +10,6 @@ summary: "A web app that finds a shorter order for a day's delivery stops, for s
 role: "Team of two. I built the frontend, the Flask backend, the Genetic Algorithm and the RL research."
 timeline: "Two semesters (FYP1 and FYP2)"
 stack: "Python, Flask, SQLite / Postgres, OSRM, Leaflet.js, Stable-Baselines3"
-media: "[ 30–60 second demo GIF: entering stops and seeing the optimised route on the map ]"
 
 card:
   image: ../../assets/images/greenpath-main.webp
@@ -20,7 +19,7 @@ card:
   result: "The frontend, the Flask backend, the Genetic Algorithm route solver and the reinforcement learning research."
   stack: "Python · Flask · Genetic Algorithm · OSRM · Leaflet.js"
 
-problem: "SME couriers and independent riders in the Klang Valley do many stops a day, and a bad stop order wastes distance, fuel and time. [ check: add one sentence on how they plan routes today, from your FYP research ]"
+problem: "SME couriers and independent riders in the Klang Valley do many stops a day, and a bad stop order wastes distance, fuel and time."
 diagram: ../../assets/images/greenpath-diagram.webp
 diagramAlt: "Diagram: addresses become coordinates with Nominatim, OSRM gives road distances between every pair of stops, the Genetic Algorithm searches 100 routes over 50 generations for the best order, then the app shows the map and savings."
 howItWorks: "The driver types in addresses. GreenPath turns them into coordinates with OpenStreetMap's Nominatim and gets real road distances and driving times between every pair of stops from OSRM. A Genetic Algorithm then searches for the shortest order: it keeps a population of 100 routes, mixes good ones together, makes small random swaps, and repeats for 50 generations. If it can't beat the order the driver typed, it keeps that order, so the app never makes a route worse. The result is shown on a Leaflet map next to the original order, with time, fuel cost and CO₂ worked out for the driver's own vehicle."

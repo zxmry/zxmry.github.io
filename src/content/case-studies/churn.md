@@ -9,7 +9,6 @@ summary: "A model that predicts which customers of a UK online shop will stop bu
 role: "Solo, everything"
 timeline: "About 2–3 weeks"
 stack: "Python, scikit-learn, MLflow, FastAPI, Docker"
-media: "[ 30–60 second demo GIF or video of the Retention Console ]"
 
 card:
   image: ../../assets/images/churn-pipeline.png

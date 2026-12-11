@@ -4,7 +4,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
-import Box from '../../components/Box.astro';
 import Text from '../../components/Text.astro';
 import ExtLink from '../../components/ExtLink.astro';
 import { profile } from '../../lib/site';
@@ -45,8 +44,6 @@ const nextName = { bi: 'BI Assistant', churn: 'Churn Prediction', greenpath: 'Gr
       </dd>
     </div>
   </dl>
-
-  <Box class="demo" text={d.media} height={440} />
 
   <section class="row">
     <h2 class="heading">The problem</h2>
@@ -104,11 +101,9 @@ const nextName = { bi: 'BI Assistant', churn: 'Churn Prediction', greenpath: 'Gr
   h1 { margin-bottom: 18px; font-size: clamp(36px, 6vw, 48px); line-height: 1.12; }
   .summary { margin: 0; font-size: 20px; color: var(--muted); }
 
-  .meta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 22px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); font-size: 15px; }
+  .meta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 0 0 24px; padding: 22px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); font-size: 15px; }
   dt { color: var(--muted-3); font-size: 13px; }
   dd { margin: 4px 0 0; }
-
-  :global(.demo) { margin: 48px 0; }
 
   .row { display: flex; flex-wrap: wrap; gap: 20px 48px; padding: 24px 0; }
   .row h2 { flex: 1 1 220px; font-size: 28px; }

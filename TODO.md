@@ -1,6 +1,6 @@
 # TODO: things only you can fill in
 
-Everything here shows on the site as a grey `[ placeholder ]` tag until it's done.
+None of these gaps show on the site. Add each one when you have it.
 
 ## Your details (`src/data/profile.json`)
 - [x] `email`

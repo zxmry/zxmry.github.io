@@ -9,7 +9,6 @@ summary: "A tool where you upload a CSV or Excel file, ask a question in normal 
 role: "Solo, everything"
 timeline: "About 2–3 weeks"
 stack: "Python, Streamlit, DuckDB, Claude API"
-media: "[ 30–60 second demo GIF or video ]"
 
 card:
   image: ../../assets/images/bi-overview.webp
@@ -19,7 +18,7 @@ card:
   result: "32 automated tests run on every push. 4 of its 5 pages work with no API key."
   stack: "Python · Claude API · DuckDB · Streamlit"
 
-problem: "Lots of people have their sales data in a spreadsheet but don't know SQL, so every question (\"which region sold the most last month?\") means waiting for someone else to pull the numbers. I wanted a tool where you just ask. [ check: is there a real person or moment that gave you this idea? ]"
+problem: "Lots of people have their sales data in a spreadsheet but don't know SQL, so every question (\"which region sold the most last month?\") means waiting for someone else to pull the numbers. I wanted a tool where you just ask."
 diagram: ../../assets/images/bi-diagram.webp
 diagramAlt: "Diagram: you type a question, Claude reads it with the column names and writes SQL, the SQL is checked to be one SELECT only, DuckDB runs it, and you get an answer and chart with the SQL used. Rows or errors go back to Claude."
 howItWorks: "You upload a CSV or Excel file and it's loaded into DuckDB, a small database that runs inside the app. When you ask a question, I send Claude the question plus a summary of the tables (column names, types and 5 sample rows) and give it one tool: run_sql. Claude writes a query, my code checks it and runs it, and the rows go back to Claude so it can explain the result. The page shows the answer, a table, a chart and the SQL it used, so you can check its work."
@@ -38,5 +37,5 @@ results:
     label: "automated tests (SQL guard, file loading, the AI loop with a fake client, the app pages), run on GitHub on every push"
   - value: "4 of 5"
     label: "pages work fully offline, with no API key or credit"
-nextTime: "The big missing piece is measuring the AI itself. Once I have API credit, I want to run a fixed set of real questions on the sample data and check every answer against numbers I work out by hand, so I can say how often it's right. [ check: add this result here once you've run it ]"
+nextTime: "The big missing piece is measuring the AI itself. Once I have API credit, I want to run a fixed set of real questions on the sample data and check every answer against numbers I work out by hand, so I can say how often it's right."
 ---
