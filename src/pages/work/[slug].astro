@@ -2,6 +2,7 @@
 // One page per case study: /work/bi/, /work/churn/, /work/greenpath/.
 // The text comes from src/content/case-studies/<slug>.md.
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import Box from '../../components/Box.astro';
 import Text from '../../components/Text.astro';
@@ -55,7 +56,7 @@ const nextName = { bi: 'BI Assistant', churn: 'Churn Prediction', greenpath: 'Gr
   <section class="row">
     <h2 class="heading">How it works</h2>
     <div class="text">
-      <Box text={d.diagram} height={220} />
+      <Image class="diagram" src={d.diagram} alt={d.diagramAlt} widths={[480, 960, 1600]} sizes="(max-width: 760px) 100vw, 710px" />
       <p class="after-box"><Text value={d.howItWorks} /></p>
     </div>
   </section>
@@ -112,6 +113,7 @@ const nextName = { bi: 'BI Assistant', churn: 'Churn Prediction', greenpath: 'Gr
   .row { display: flex; flex-wrap: wrap; gap: 20px 48px; padding: 24px 0; }
   .row h2 { flex: 1 1 220px; font-size: 28px; }
   .text { flex: 999 1 480px; min-width: 0; margin: 0; color: var(--muted); }
+  .diagram { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; }
   .after-box { margin: 18px 0 0; }
   .decisions { display: flex; flex-direction: column; gap: 18px; }
   .decisions p { margin: 0; }

@@ -21,7 +21,8 @@ card:
   stack: "Python · Flask · Genetic Algorithm · OSRM · Leaflet.js"
 
 problem: "SME couriers and independent riders in the Klang Valley do many stops a day, and a bad stop order wastes distance, fuel and time. [ check: add one sentence on how they plan routes today, from your FYP research ]"
-diagram: "[ Simple diagram: addresses → coordinates (Nominatim) → road distances (OSRM) → Genetic Algorithm → best order → map + savings ]"
+diagram: ../../assets/images/greenpath-diagram.webp
+diagramAlt: "Diagram: addresses become coordinates with Nominatim, OSRM gives road distances between every pair of stops, the Genetic Algorithm searches 100 routes over 50 generations for the best order, then the app shows the map and savings."
 howItWorks: "The driver types in addresses. GreenPath turns them into coordinates with OpenStreetMap's Nominatim and gets real road distances and driving times between every pair of stops from OSRM. A Genetic Algorithm then searches for the shortest order: it keeps a population of 100 routes, mixes good ones together, makes small random swaps, and repeats for 50 generations. If it can't beat the order the driver typed, it keeps that order, so the app never makes a route worse. The result is shown on a Leaflet map next to the original order, with time, fuel cost and CO₂ worked out for the driver's own vehicle."
 decisions:
   - title: "Numbers that match the vehicle and agree with each other."

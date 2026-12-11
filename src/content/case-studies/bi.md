@@ -20,7 +20,8 @@ card:
   stack: "Python · Claude API · DuckDB · Streamlit"
 
 problem: "Lots of people have their sales data in a spreadsheet but don't know SQL, so every question (\"which region sold the most last month?\") means waiting for someone else to pull the numbers. I wanted a tool where you just ask. [ check: is there a real person or moment that gave you this idea? ]"
-diagram: "[ Simple diagram: question → Claude → SQL → DuckDB → answer + chart ]"
+diagram: ../../assets/images/bi-diagram.webp
+diagramAlt: "Diagram: you type a question, Claude reads it with the column names and writes SQL, the SQL is checked to be one SELECT only, DuckDB runs it, and you get an answer and chart with the SQL used. Rows or errors go back to Claude."
 howItWorks: "You upload a CSV or Excel file and it's loaded into DuckDB, a small database that runs inside the app. When you ask a question, I send Claude the question plus a summary of the tables (column names, types and 5 sample rows) and give it one tool: run_sql. Claude writes a query, my code checks it and runs it, and the rows go back to Claude so it can explain the result. The page shows the answer, a table, a chart and the SQL it used, so you can check its work."
 decisions:
   - title: "DuckDB instead of a database server."

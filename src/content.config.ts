@@ -27,7 +27,8 @@ const caseStudies = defineCollection({
     }),
     // Case study sections
     problem: z.string(),
-    diagram: z.string(),
+    diagram: image(),
+    diagramAlt: z.string(),
     howItWorks: z.string(),
     decisions: z.array(z.object({ title: z.string(), text: z.string() })),
     wentWrong: z.object({ title: z.string(), text: z.string() }),

@@ -20,7 +20,8 @@ card:
   stack: "Python · scikit-learn · MLflow · Docker · FastAPI"
 
 problem: "Keeping a customer is cheaper than finding a new one, but most shops only notice a customer has gone after they've stopped buying. I used about 780k real transactions from 5,878 customers of a UK online gift shop (the UCI Online Retail II dataset) to predict who is about to go quiet, so a retention team knows who to contact first."
-diagram: "[ Simple diagram: data → features → training (MLflow) → model registry → FastAPI in Docker → prediction log → drift check → retrain ]"
+diagram: ../../assets/images/churn-diagram.webp
+diagramAlt: "Diagram of a loop: data, features, training with MLflow and the model registry, then FastAPI in Docker, the prediction log, a drift check, and retraining, which starts the loop again."
 howItWorks: "Every month I take a snapshot of each active customer, using only what happened before that date, and label them as churned if they don't buy in the next 90 days. I picked 90 days because 80% of gaps between a customer's orders are 76 days or less. I train models, log every run to MLflow, and register the best one as the \"champion\". A FastAPI app in Docker serves it, and every prediction is saved. Then I replay later months through the API as if they were live traffic and check whether the inputs or the accuracy have drifted."
 decisions:
   - title: "Split by time, not randomly."

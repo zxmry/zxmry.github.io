@@ -20,12 +20,12 @@ Drafted from your code, READMEs and FYP report. Every number came from those fil
 - [ ] `problem`: is there a real person or moment that gave you the idea?
 - [ ] `nextTime`: once you have API credit, test the AI on real questions and add the accuracy as a result
 - [x] Screenshot for the Home card
-- [ ] Demo GIF/video, and the "how it works" diagram
+- [ ] Demo GIF/video
 
 **Churn (`churn.md`)**
 - [x] `timeline`: about 2–3 weeks
 - [x] Pipeline diagram for the Home card
-- [ ] Demo GIF of the Retention Console, and the "how it works" diagram
+- [ ] Demo GIF of the Retention Console
   (idea: `~/ML_Ops/reports/drift.png` could also go on the page)
 
 **GreenPath (`greenpath.md`)**
@@ -33,7 +33,7 @@ Drafted from your code, READMEs and FYP report. Every number came from those fil
 - [ ] Vehicle parameters, live fuel prices and time windows are described without "I". If you built any of them, you can claim them.
 - [ ] `problem`: add one sentence on how couriers plan routes today, from your FYP research
 - [x] Screenshot of the main screen
-- [ ] Demo GIF, and the "how it works" diagram
+- [ ] Demo GIF
 
 ## Home and About text (`src/pages/index.astro`, `src/pages/about.astro`)
 - [x] Home "A bit about me"
