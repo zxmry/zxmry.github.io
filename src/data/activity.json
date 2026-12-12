@@ -160,6 +160,13 @@
         "slug": "invert-binary-tree",
         "difficulty": "Easy"
       }
+    ],
+    "2026-12-12": [
+      {
+        "title": "Number of Islands",
+        "slug": "number-of-islands",
+        "difficulty": "Medium"
+      }
     ]
   },
   "github": {

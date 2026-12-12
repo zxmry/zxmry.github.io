@@ -1,15 +1,21 @@
 {
   "sample": false,
-  "fetchedAt": "2026-12-11T12:54:48.365Z",
+  "fetchedAt": "2026-12-12T13:02:24.031Z",
   "username": "zxmry",
   "solved": {
-    "total": 54,
+    "total": 55,
     "easy": 18,
-    "medium": 18,
+    "medium": 19,
     "hard": 18
   },
-  "streak": 4,
+  "streak": 5,
   "recent": [
+    {
+      "title": "Number of Islands",
+      "slug": "number-of-islands",
+      "difficulty": "Medium",
+      "date": "2026-12-12"
+    },
     {
       "title": "Invert Binary Tree",
       "slug": "invert-binary-tree",
@@ -27,12 +33,6 @@
       "slug": "sort-colors",
       "difficulty": "Medium",
       "date": "2026-12-10"
-    },
-    {
-      "title": "Missing Number",
-      "slug": "missing-number",
-      "difficulty": "Easy",
-      "date": "2026-12-09"
     }
   ]
 }
