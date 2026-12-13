@@ -20,9 +20,9 @@ const lastUpdated = new Date().toLocaleDateString('en-GB', { month: 'long', year
 >
   <section class="hero">
     <div class="intro">
-      <p class="hi">Hi, I'm Zamri.</p>
+      <p class="hi">Hi, I am Zamri.</p>
       <h1 class="heading">I build small AI tools that turn messy data into decisions people can actually use.</h1>
-      <p class="muted lead">Final-year Computer Science student at IIUM (KICT), focusing on AI and data science. Right now I'm looking for an AI Engineering or Data Analytics internship starting February 2027.</p>
+      <p class="muted lead">Final-year Computer Science student at IIUM (KICT), focusing on AI and data science. Right now I am looking for an AI Engineering or Data Analytics internship starting February 2027.</p>
       <div class="buttons">
         <a class="btn solid" href="#work">See my work</a>
         <a class="btn outline" href="/contact/">Say hello</a>
@@ -54,8 +54,8 @@ const lastUpdated = new Date().toLocaleDateString('en-GB', { month: 'long', year
   </section>
 
   <section id="work" class="work">
-    <h2 class="heading">Things I've built</h2>
-    <p class="intro-text">Three projects I'm proud of. Each one has a page explaining what I did, what broke, and what I learned.</p>
+    <h2 class="heading">Things I have built</h2>
+    <p class="intro-text">Three projects I am proud of. Each one has a page explaining what I did, what broke, and what I learned.</p>
     <div class="cards">
       {studies.map((s, i) => <ProjectCard study={s} reverse={i % 2 === 1} />)}
     </div>
@@ -64,16 +64,16 @@ const lastUpdated = new Date().toLocaleDateString('en-GB', { month: 'long', year
   <section id="about" class="about">
     <h2 class="heading">A bit about me</h2>
     <div class="muted">
-      <p>I didn't fall in love with AI because of a course. Honestly, the first few ML classes just felt like formulas to me. It changed when I started working at the shop. I lead a small team, and every day it's the same things: sales targets, promotions, who sold how much, stock counts at the end of the shift. One day I was counting stock by hand again and thought, "Why am I doing this like it's 1999? Can't a model just tell me what will run out first?"</p>
-      <p>Outside of class I work part-time in retail. It taught me something my courses didn't: the people using a system don't care how clever it is, they care if it saves them time. I try to build with that in mind.</p>
-      <p>I enjoy the messy middle of a project: cleaning data, finding out why the model is wrong, and explaining the result to someone who isn't technical.</p>
+      <p>My interest in AI did not begin in the classroom. Honestly, the first few ML classes just felt like formulas to me. It changed when I started working part-time in retail, where I lead a small team. Every day revolves around the same things: sales targets, promotions, who sold how much, and stock counts at the end of each shift.</p>
+      <p>That experience taught me something my courses did not: the people using a system do not care how clever it is, they care if it saves them time. I try to build with that in mind.</p>
+      <p>I enjoy the messy middle of a project: cleaning data, finding out why the model is wrong, and explaining the result to someone who is not technical.</p>
       <a href="/about/">More about me →</a>
     </div>
   </section>
 
   <section id="contact" class="contact">
     <h2 class="heading">Let's talk</h2>
-    <p>I'm open to AI Engineering and Data Analytics internships from February 2027. Email is the fastest way to reach me. I usually reply within a day.</p>
+    <p>I am open to AI Engineering and Data Analytics internships from February 2027. Email is the fastest way to reach me. I usually reply within a day.</p>
     <div class="contact-links">
       <EmailLink />
       <ExtLink href={profile.github}>GitHub</ExtLink>
