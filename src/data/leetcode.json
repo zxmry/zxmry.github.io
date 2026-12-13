@@ -1,15 +1,21 @@
 {
   "sample": false,
-  "fetchedAt": "2026-12-12T13:02:24.031Z",
+  "fetchedAt": "2026-12-13T10:54:15.723Z",
   "username": "zxmry",
   "solved": {
-    "total": 55,
+    "total": 56,
     "easy": 18,
     "medium": 19,
-    "hard": 18
+    "hard": 19
   },
-  "streak": 5,
+  "streak": 6,
   "recent": [
+    {
+      "title": "Department Top Three Salaries",
+      "slug": "department-top-three-salaries",
+      "difficulty": "Hard",
+      "date": "2026-12-13"
+    },
     {
       "title": "Number of Islands",
       "slug": "number-of-islands",
@@ -26,12 +32,6 @@
       "title": "Regular Expression Matching",
       "slug": "regular-expression-matching",
       "difficulty": "Hard",
-      "date": "2026-12-10"
-    },
-    {
-      "title": "Sort Colors",
-      "slug": "sort-colors",
-      "difficulty": "Medium",
       "date": "2026-12-10"
     }
   ]

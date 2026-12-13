@@ -1,15 +1,15 @@
 {
-  "fetchedAt": "2026-12-12T13:02:24.730Z",
+  "fetchedAt": "2026-12-13T10:54:16.379Z",
   "repo": "zxmry/ai-engineering-journey",
-  "done": 9,
+  "done": 10,
   "total": 16,
   "latest": {
-    "number": "09",
-    "name": "RAG",
-    "shows": "Answer questions from my notes, with sources",
-    "summary": "A model only knows its training data. It has never seen your notes. RAG (retrieval-augmented generation) fixes that without training: search the notes for the pieces closest to the question, paste them into the prompt, and ask the model to answer from them. The notes here describe an invented workshop, so the model cannot know them.",
-    "url": "https://github.com/zxmry/ai-engineering-journey/tree/HEAD/09-rag",
-    "date": "2026-12-11"
+    "number": "10",
+    "name": "Evals",
+    "shows": "Golden test set and LLM-as-judge",
+    "summary": "\"The new prompt feels better\" is a vibe. An eval is a fixed list of questions with known right answers (a golden test set) plus a grader that turns each answer into pass or fail. This project scores two prompt versions of a bookshop helpbot with two graders, a simple rule check and an LLM-as-judge, and then tests the graders themselves on answers whose labels we wrote by hand.",
+    "url": "https://github.com/zxmry/ai-engineering-journey/tree/HEAD/10-evals",
+    "date": "2026-12-13"
   },
-  "next": "Evals"
+  "next": "Tool calling"
 }

@@ -167,6 +167,13 @@
         "slug": "number-of-islands",
         "difficulty": "Medium"
       }
+    ],
+    "2026-12-13": [
+      {
+        "title": "Department Top Three Salaries",
+        "slug": "department-top-three-salaries",
+        "difficulty": "Hard"
+      }
     ]
   },
   "github": {
@@ -266,6 +273,10 @@
       "GreenPathFYP": 1,
       "zxmry.github.io": 4,
       "ai-engineering-journey": 3
+    },
+    "2026-12-13": {
+      "ai-engineering-journey": 1,
+      "ragqa-project": 5
     }
   },
   "journey": {
@@ -340,6 +351,13 @@
         "sha": "4ca0cc2",
         "message": "Add project 09: RAG over local notes with sources",
         "note": "Answer questions from my notes, with sources"
+      }
+    ],
+    "2026-12-13": [
+      {
+        "sha": "8dece60",
+        "message": "Add project 10: evals with a golden set and LLM-as-judge",
+        "note": "Golden test set and LLM-as-judge"
       }
     ]
   }
