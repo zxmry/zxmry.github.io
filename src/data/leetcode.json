@@ -1,15 +1,27 @@
 {
   "sample": false,
-  "fetchedAt": "2026-12-14T11:40:47.911Z",
+  "fetchedAt": "2026-12-15T17:43:34.544Z",
   "username": "zxmry",
   "solved": {
-    "total": 56,
-    "easy": 18,
-    "medium": 19,
+    "total": 58,
+    "easy": 19,
+    "medium": 20,
     "hard": 19
   },
-  "streak": 6,
+  "streak": 8,
   "recent": [
+    {
+      "title": "Course Schedule",
+      "slug": "course-schedule",
+      "difficulty": "Medium",
+      "date": "2026-12-15"
+    },
+    {
+      "title": "Same Tree",
+      "slug": "same-tree",
+      "difficulty": "Easy",
+      "date": "2026-12-14"
+    },
     {
       "title": "Department Top Three Salaries",
       "slug": "department-top-three-salaries",
@@ -21,18 +33,6 @@
       "slug": "number-of-islands",
       "difficulty": "Medium",
       "date": "2026-12-12"
-    },
-    {
-      "title": "Invert Binary Tree",
-      "slug": "invert-binary-tree",
-      "difficulty": "Easy",
-      "date": "2026-12-11"
-    },
-    {
-      "title": "Regular Expression Matching",
-      "slug": "regular-expression-matching",
-      "difficulty": "Hard",
-      "date": "2026-12-10"
     }
   ]
 }
