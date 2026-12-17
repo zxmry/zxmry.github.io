@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "fetchedAt": "2026-12-16T10:38:20.323Z",
+  "fetchedAt": "2026-12-17T03:57:47.584Z",
   "username": "zxmry",
   "solved": {
     "total": 58,
@@ -8,7 +8,7 @@
     "medium": 20,
     "hard": 19
   },
-  "streak": 8,
+  "streak": 0,
   "recent": [
     {
       "title": "Course Schedule",
