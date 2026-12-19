@@ -1,15 +1,21 @@
 {
   "sample": false,
-  "fetchedAt": "2026-12-18T03:18:42.927Z",
+  "fetchedAt": "2026-12-19T03:12:22.467Z",
   "username": "zxmry",
   "solved": {
-    "total": 58,
+    "total": 59,
     "easy": 19,
     "medium": 20,
-    "hard": 19
+    "hard": 20
   },
-  "streak": 0,
+  "streak": 1,
   "recent": [
+    {
+      "title": "Trips and Users",
+      "slug": "trips-and-users",
+      "difficulty": "Hard",
+      "date": "2026-12-18"
+    },
     {
       "title": "Course Schedule",
       "slug": "course-schedule",
@@ -27,12 +33,6 @@
       "slug": "department-top-three-salaries",
       "difficulty": "Hard",
       "date": "2026-12-13"
-    },
-    {
-      "title": "Number of Islands",
-      "slug": "number-of-islands",
-      "difficulty": "Medium",
-      "date": "2026-12-12"
     }
   ]
 }

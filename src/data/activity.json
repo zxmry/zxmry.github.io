@@ -188,6 +188,13 @@
         "slug": "same-tree",
         "difficulty": "Easy"
       }
+    ],
+    "2026-12-18": [
+      {
+        "title": "Trips and Users",
+        "slug": "trips-and-users",
+        "difficulty": "Hard"
+      }
     ]
   },
   "github": {
@@ -292,6 +299,9 @@
       "ai-engineering-journey": 1,
       "ragqa-project": 6,
       "zxmry.github.io": 1
+    },
+    "2026-12-18": {
+      "ai-engineering-journey": 1
     }
   },
   "journey": {
@@ -373,6 +383,13 @@
         "sha": "8dece60",
         "message": "Add project 10: evals with a golden set and LLM-as-judge",
         "note": "Golden test set and LLM-as-judge"
+      }
+    ],
+    "2026-12-18": [
+      {
+        "sha": "da68212",
+        "message": "Add project 11: tool calling with local Python functions",
+        "note": "The model calls Python functions"
       }
     ]
   }

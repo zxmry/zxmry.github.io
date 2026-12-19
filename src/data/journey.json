@@ -1,15 +1,15 @@
 {
-  "fetchedAt": "2026-12-18T03:18:43.583Z",
+  "fetchedAt": "2026-12-19T03:12:23.236Z",
   "repo": "zxmry/ai-engineering-journey",
-  "done": 10,
+  "done": 11,
   "total": 16,
   "latest": {
-    "number": "10",
-    "name": "Evals",
-    "shows": "Golden test set and LLM-as-judge",
-    "summary": "\"The new prompt feels better\" is a vibe. An eval is a fixed list of questions with known right answers (a golden test set) plus a grader that turns each answer into pass or fail. This project scores two prompt versions of a bookshop helpbot with two graders, a simple rule check and an LLM-as-judge, and then tests the graders themselves on answers whose labels we wrote by hand.",
-    "url": "https://github.com/zxmry/ai-engineering-journey/tree/HEAD/10-evals",
-    "date": "2026-12-13"
+    "number": "11",
+    "name": "Tool calling",
+    "shows": "The model calls Python functions",
+    "summary": "A language model cannot do exact math or read your database. With tool calling, we tell the model which Python functions exist (name, description, argument types). The model does not run them: it only answers with a request like `multiply({\"a\": 4817, \"b\": 2963})`. Our code runs the real function and sends the result back as a new message, and the model writes the final answer from it.",
+    "url": "https://github.com/zxmry/ai-engineering-journey/tree/HEAD/11-tool-calling",
+    "date": "2026-12-18"
   },
-  "next": "Tool calling"
+  "next": "Agent loop"
 }
