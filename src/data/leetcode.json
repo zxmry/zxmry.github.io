@@ -1,15 +1,27 @@
 {
   "sample": false,
-  "fetchedAt": "2026-12-20T02:55:02.232Z",
+  "fetchedAt": "2026-12-21T03:14:14.305Z",
   "username": "zxmry",
   "solved": {
-    "total": 59,
-    "easy": 19,
-    "medium": 20,
+    "total": 61,
+    "easy": 20,
+    "medium": 21,
     "hard": 20
   },
-  "streak": 0,
+  "streak": 1,
   "recent": [
+    {
+      "title": "Binary Tree Level Order Traversal",
+      "slug": "binary-tree-level-order-traversal",
+      "difficulty": "Medium",
+      "date": "2026-12-21"
+    },
+    {
+      "title": "Counting Bits",
+      "slug": "counting-bits",
+      "difficulty": "Easy",
+      "date": "2026-12-21"
+    },
     {
       "title": "Trips and Users",
       "slug": "trips-and-users",
@@ -21,18 +33,6 @@
       "slug": "course-schedule",
       "difficulty": "Medium",
       "date": "2026-12-15"
-    },
-    {
-      "title": "Same Tree",
-      "slug": "same-tree",
-      "difficulty": "Easy",
-      "date": "2026-12-14"
-    },
-    {
-      "title": "Department Top Three Salaries",
-      "slug": "department-top-three-salaries",
-      "difficulty": "Hard",
-      "date": "2026-12-13"
     }
   ]
 }

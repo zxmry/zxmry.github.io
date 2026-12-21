@@ -195,6 +195,18 @@
         "slug": "trips-and-users",
         "difficulty": "Hard"
       }
+    ],
+    "2026-12-21": [
+      {
+        "title": "Binary Tree Level Order Traversal",
+        "slug": "binary-tree-level-order-traversal",
+        "difficulty": "Medium"
+      },
+      {
+        "title": "Counting Bits",
+        "slug": "counting-bits",
+        "difficulty": "Easy"
+      }
     ]
   },
   "github": {
@@ -302,6 +314,9 @@
     },
     "2026-12-18": {
       "ai-engineering-journey": 1
+    },
+    "2026-12-21": {
+      "ai-engineering-journey": 1
     }
   },
   "journey": {
@@ -390,6 +405,13 @@
         "sha": "da68212",
         "message": "Add project 11: tool calling with local Python functions",
         "note": "The model calls Python functions"
+      }
+    ],
+    "2026-12-21": [
+      {
+        "sha": "20bdf6e",
+        "message": "Add project 12: agent loop without a framework",
+        "note": "Think, act, observe, with no framework"
       }
     ]
   }
