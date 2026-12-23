@@ -1,15 +1,21 @@
 {
   "sample": false,
-  "fetchedAt": "2026-12-22T04:55:32.118Z",
+  "fetchedAt": "2026-12-23T04:06:35.728Z",
   "username": "zxmry",
   "solved": {
-    "total": 61,
+    "total": 62,
     "easy": 20,
     "medium": 21,
-    "hard": 20
+    "hard": 21
   },
-  "streak": 1,
+  "streak": 2,
   "recent": [
+    {
+      "title": "Human Traffic of Stadium",
+      "slug": "human-traffic-of-stadium",
+      "difficulty": "Hard",
+      "date": "2026-12-22"
+    },
     {
       "title": "Binary Tree Level Order Traversal",
       "slug": "binary-tree-level-order-traversal",
@@ -27,12 +33,6 @@
       "slug": "trips-and-users",
       "difficulty": "Hard",
       "date": "2026-12-18"
-    },
-    {
-      "title": "Course Schedule",
-      "slug": "course-schedule",
-      "difficulty": "Medium",
-      "date": "2026-12-15"
     }
   ]
 }

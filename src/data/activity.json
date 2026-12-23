@@ -207,6 +207,13 @@
         "slug": "counting-bits",
         "difficulty": "Easy"
       }
+    ],
+    "2026-12-22": [
+      {
+        "title": "Human Traffic of Stadium",
+        "slug": "human-traffic-of-stadium",
+        "difficulty": "Hard"
+      }
     ]
   },
   "github": {
