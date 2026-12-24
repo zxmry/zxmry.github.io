@@ -214,6 +214,13 @@
         "slug": "human-traffic-of-stadium",
         "difficulty": "Hard"
       }
+    ],
+    "2026-12-23": [
+      {
+        "title": "Flood Fill",
+        "slug": "flood-fill",
+        "difficulty": "Easy"
+      }
     ]
   },
   "github": {
