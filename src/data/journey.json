@@ -1,15 +1,15 @@
 {
-  "fetchedAt": "2026-12-28T03:57:33.546Z",
+  "fetchedAt": "2026-12-29T05:21:14.418Z",
   "repo": "zxmry/ai-engineering-journey",
-  "done": 12,
+  "done": 13,
   "total": 16,
   "latest": {
-    "number": "12",
-    "name": "Agent loop",
-    "shows": "Think, act, observe, with no framework",
-    "summary": "An agent is a normal model inside a loop. Each turn the model **thinks** (writes a short thought), **acts** (picks one action), and **observes** (our code runs the action and adds the result to the messages). The loop stops when the model picks `finish`, or when it hits a step limit. No framework is needed: see `run_agent()`.",
-    "url": "https://github.com/zxmry/ai-engineering-journey/tree/HEAD/12-agent-loop",
-    "date": "2026-12-21"
+    "number": "13",
+    "name": "LoRA",
+    "shows": "A small trained adapter changes behaviour",
+    "summary": "LoRA teaches a trained model a new habit without changing its weights. The original weights are frozen, and a small trainable detour (two thin matrices, `A` then `B`) is added next to each linear layer: see `LoRALinear`. Here a tiny base model knows facts about 24 animals, and a small adapter teaches it to answer like a pirate.",
+    "url": "https://github.com/zxmry/ai-engineering-journey/tree/HEAD/13-lora",
+    "date": "2026-12-28"
   },
-  "next": "LoRA"
+  "next": "Quantization"
 }
