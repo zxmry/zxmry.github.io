@@ -1,15 +1,15 @@
 {
-  "fetchedAt": "2026-12-31T04:26:15.272Z",
+  "fetchedAt": "2027-01-01T04:43:03.744Z",
   "repo": "zxmry/ai-engineering-journey",
-  "done": 13,
+  "done": 14,
   "total": 16,
   "latest": {
-    "number": "13",
-    "name": "LoRA",
-    "shows": "A small trained adapter changes behaviour",
-    "summary": "LoRA teaches a trained model a new habit without changing its weights. The original weights are frozen, and a small trainable detour (two thin matrices, `A` then `B`) is added next to each linear layer: see `LoRALinear`. Here a tiny base model knows facts about 24 animals, and a small adapter teaches it to answer like a pirate.",
-    "url": "https://github.com/zxmry/ai-engineering-journey/tree/HEAD/13-lora",
-    "date": "2026-12-28"
+    "number": "14",
+    "name": "Quantization",
+    "shows": "Size and speed against quality",
+    "summary": "Quantization stores each weight with fewer bits: a 32-bit float becomes a small integer, plus one shared \"step size\" per row (see `quantize`). The model gets smaller, and large ones get faster. The price is rounding error, and here you can see how much of it a tiny GPT survives before it forgets its facts.",
+    "url": "https://github.com/zxmry/ai-engineering-journey/tree/HEAD/14-quantization",
+    "date": "2026-12-31"
   },
-  "next": "Quantization"
+  "next": "Prompt injection"
 }

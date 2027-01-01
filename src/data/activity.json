@@ -221,6 +221,18 @@
         "slug": "flood-fill",
         "difficulty": "Easy"
       }
+    ],
+    "2026-12-31": [
+      {
+        "title": "Binary Search",
+        "slug": "binary-search",
+        "difficulty": "Easy"
+      },
+      {
+        "title": "Sliding Window Median",
+        "slug": "sliding-window-median",
+        "difficulty": "Hard"
+      }
     ]
   },
   "github": {
@@ -334,6 +346,9 @@
     },
     "2026-12-28": {
       "ai-engineering-journey": 1
+    },
+    "2026-12-31": {
+      "ai-engineering-journey": 1
     }
   },
   "journey": {
@@ -436,6 +451,13 @@
         "sha": "fde7d9b",
         "message": "Add project 13: LoRA fine-tuning from scratch",
         "note": "A small trained adapter changes behaviour"
+      }
+    ],
+    "2026-12-31": [
+      {
+        "sha": "bc1bad5",
+        "message": "Add project 14: quantization from scratch",
+        "note": "Size and speed against quality"
       }
     ]
   }
