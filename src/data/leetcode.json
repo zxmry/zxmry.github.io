@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "fetchedAt": "2027-01-01T04:43:02.880Z",
+  "fetchedAt": "2027-01-02T04:09:15.350Z",
   "username": "zxmry",
   "solved": {
     "total": 65,
@@ -8,7 +8,7 @@
     "medium": 21,
     "hard": 22
   },
-  "streak": 1,
+  "streak": 0,
   "recent": [
     {
       "title": "Binary Search",
